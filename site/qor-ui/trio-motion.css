@@ -612,25 +612,43 @@ html:not(.js) .cap-hid-canvas {
 
 .watch-ruler-rail {
   position: relative;
-  height: 36px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid rgba(79, 124, 255, 0.32);
   background:
     linear-gradient(90deg, rgba(79, 124, 255, 0.14), rgba(46, 242, 255, 0.16), rgba(240, 244, 255, 0.08));
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  padding: 0 10px;
+  padding: 7px 10px 0;
   font: 600 10.5px/1 var(--qor-font-mono);
   color: var(--qor-strand-white);
 }
 
+.watch-ruler-rail::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(79, 124, 255, 0.32);
+  pointer-events: none;
+}
+
+.watch-t0-label {
+  position: relative;
+  z-index: 1;
+}
+
 .watch-playhead {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
+  top: 23px;
+  bottom: 4px;
   left: 0;
+  z-index: 1;
   width: 4px;
   border-radius: 4px;
   background: var(--qor-cyan);
