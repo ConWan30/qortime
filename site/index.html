@@ -84,6 +84,7 @@
     </div>
 
     <div class="trio-switchboard" aria-label="Qor Trio switchboard">
+      <h2 class="qor-sr-only">Three pillars of the Qor Trio</h2>
       <button type="button" class="beam-card sw-pill is-active" data-trio-mode="capture">
         <div class="sw-head"><span class="sw-kicker">01 · QorCap</span><span class="sw-badge">Capture</span></div>
         <h3>HDMI + 1 kHz USB Pad</h3>
@@ -94,7 +95,7 @@
         <div class="sw-head"><span class="sw-kicker">02 · QorTime</span><span class="sw-badge">Anchor</span></div>
         <h3>Ed25519 Hash Stamps</h3>
         <p>Posts SHA-256 heads only to <code>/aux/v1/hash-stamp</code> — zero video upload, zero PII, plus optional referee receipts.</p>
-        <div class="sw-artifact">hash_stamp.v1.json · key_id 10ba682c8ad13513</div>
+        <div class="sw-artifact">hash_stamp.v1.json · example key_id 10ba682c8ad13513</div>
       </button>
       <button type="button" class="beam-card sw-pill" data-trio-mode="watch">
         <div class="sw-head"><span class="sw-kicker">03 · QorStream</span><span class="sw-badge">Watch &amp; Verify</span></div>
@@ -114,7 +115,7 @@
         <h2 style="margin:0;font-size:26px">Click any segment, frame link, or controller chunk to flip 1 byte</h2>
       </div>
       <div class="lab-controls">
-        <button type="button" class="btn ghost" id="lab-pin" aria-pressed="true">Pinned QorTime Key: 10ba682c8ad13513</button>
+        <button type="button" class="btn ghost" id="lab-pin" aria-pressed="true">Example QorTime Key: 10ba682c8ad13513</button>
         <button type="button" class="btn" id="lab-reset">Restore &amp; Re-Hash</button>
       </div>
     </div>
@@ -169,7 +170,7 @@
       <p style="color:var(--trio-muted)"><code>qorcap preflight</code> checks storage headroom, folder permissions, and wired DualSense / DualSense Edge visibility before play starts. During the run, QorCap stays lightweight — hashing video segments and chaining 1 kHz controller chunks on a single monotonic QPC clock.</p>
       <ul class="act-bullets">
         <li><b>Listen-only USB HID:</b> never sends rumble/output/feature overrides.</li>
-        <li><b>Streaming verification:</b> handles 600 MB/h sessions chunk-by-chunk with constant memory.</li>
+        <li><b>Streaming verification:</b> handles ~600 MB/h (ESTIMATED) sessions chunk-by-chunk with constant memory.</li>
         <li><b>Game-agnostic core:</b> works on speedruns, shooters, sims, and sports — optional game readers sit cleanly alongside.</li>
       </ul>
       <div class="ctas" style="margin-top:18px"><a class="btn ghost mag" href="cap/"><span>Open QorCap Capture</span></a></div>
@@ -206,8 +207,8 @@
         </div>
       </div>
       <div class="funnel-box" style="border-color:rgba(46,242,255,0.4)">
-        <strong>Returned Ed25519 Hash Stamp (`hash_stamp.v1.json`)</strong>
-        Deterministic JCS canonical JSON signed with QorTime key <code>10ba682c8ad13513</code> — commits when QorTime observed those exact digests.
+        <strong>Returned Ed25519 Hash Stamp (<code>hash_stamp.v1.json</code>)</strong>
+        Deterministic JCS canonical JSON signed with example QorTime key <code>10ba682c8ad13513</code> — commits when QorTime observed those exact digests.
       </div>
     </div>
     <div data-stagger-item>
@@ -226,8 +227,8 @@
   <div class="act-grid" data-stagger-group>
     <div data-stagger-item>
       <div class="act-tag">Act 03 · QorStream</div>
-      <h2 style="font-size:clamp(26px,3.2vw,38px);margin:0 0 12px">One `.qormoment.tar` bundle. Scrubbed, offline, verifiable in 60s.</h2>
-      <p style="color:var(--trio-muted)">Pick any highlight or disputed moment (`±6 s`), export a self-contained uncompressed tar archive, and hand it to a speedrun moderator, league admin, or viewer. They drop it into <b>/check</b> in any browser — WebCrypto re-hashes every file with zero server calls.</p>
+      <h2 style="font-size:clamp(26px,3.2vw,38px);margin:0 0 12px">One <code>.qormoment.tar</code> bundle. Scrubbed, offline, verifiable in 60s.</h2>
+      <p style="color:var(--trio-muted)">Pick any highlight or disputed moment (<code>±6 s</code>), export a self-contained uncompressed tar archive, and hand it to a speedrun moderator, league admin, or viewer. They drop it into <b>/check</b> in any browser — WebCrypto re-hashes every file with zero server calls.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px">
         <span class="verdict-chip verdict-chip--pass">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED</span>
       </div>
@@ -279,7 +280,7 @@
     <div class="beam-card">
       <div class="act-tag">Path B · Try the Trio Flow</div>
       <h3>Follow the 60-Second Quickstart</h3>
-      <p style="color:var(--trio-muted)">Walk through <code>qorcap preflight</code> → capture → <code>qorcap hash-stamp</code> → export <code>.qormoment.tar</code> → offline browser <code>/check</code> with trusted key pinning (`?k=`).</p>
+      <p style="color:var(--trio-muted)">Walk through <code>qorcap preflight</code> → capture → <code>qorcap hash-stamp</code> → export <code>.qormoment.tar</code> → offline browser <code>/check</code> with trusted key pinning (<code>?k=</code>).</p>
       <div class="ctas"><a class="btn ghost mag" href="watch/#quickstart"><span>Open 60s Quickstart</span></a></div>
     </div>
   </div>

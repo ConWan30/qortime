@@ -16,7 +16,7 @@ def _text():
 def test_page_uses_unified_shell_and_is_linked():
     html = _text()
     assert 'data-qor-site="receipts"' in html
-    assert 'data-watch-href="#watch-coming-soon"' in html and 'id="watch-coming-soon"' in html
+    assert 'data-watch-href="../watch/"' in html and 'id="watch-coming-soon"' not in html
     assert 'classList.add("js")' in html
     assert '<link rel="stylesheet" href="../qor-site.css">' in html
     assert 'href="record-pack/"' in (ROOT / "site/index.html").read_text(encoding="utf-8")

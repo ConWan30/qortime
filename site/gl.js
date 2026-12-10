@@ -210,7 +210,15 @@ export function init(canvas, { fine }) {
   let ty = 0;
   let scrollK = 0;
   let visible = true;
+  let pageVisible = !document.hidden;
   let raf = 0;
+  const shouldRun = () => visible && pageVisible;
+  const startIfActive = () => {
+    if (shouldRun() && !raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    }
+  };
   if (fine) {
     addEventListener(
       'pointermove',
@@ -224,11 +232,22 @@ export function init(canvas, { fine }) {
   addEventListener('scroll', () => {
     scrollK = clamp01(scrollY / Math.max(1, innerHeight));
   }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    if (!pageVisible && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    } else {
+      startIfActive();
+    }
+  });
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible && !raf) {
-      last = performance.now();
-      raf = requestAnimationFrame(loop);
+    if (!visible && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    } else {
+      startIfActive();
     }
   }).observe(canvas);
 
@@ -238,7 +257,7 @@ export function init(canvas, { fine }) {
 
   function loop(now) {
     raf = 0;
-    if (!visible) return;
+    if (!shouldRun()) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     simTime += dt * modeCfg.speed;

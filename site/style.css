@@ -35,7 +35,7 @@ a{color:var(--cy);text-decoration:none}
 .gl-fallback{display:none;position:absolute;right:6%;top:50%;width:min(46vw,520px);transform:translateY(-50%);filter:drop-shadow(0 0 40px rgba(46,242,255,.35))}
 .no-gl #gl{display:none}.no-gl .gl-fallback{display:block}
 .hero-copy{position:relative;z-index:2;max-width:640px}
-.kicker{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--mute);letter-spacing:.04em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(4,5,10,.5);backdrop-filter:blur(8px)}
+.kicker{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--mute);letter-spacing:.04em;text-transform:uppercase;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(4,5,10,.5);backdrop-filter:blur(8px)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac);animation:pulse 1.6s infinite}
 @keyframes pulse{50%{opacity:.35}}
 h1{font:900 clamp(64px,10.5vw,168px)/.84 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin:22px 0 26px}
@@ -62,7 +62,7 @@ h1 .accent .ch{background:inherit;-webkit-background-clip:text;background-clip:t
 .ticks{list-style:none;margin-top:22px;display:grid;gap:8px;font:500 14px var(--mono);color:var(--mute)}
 .ticks li::before{content:"▸ ";color:var(--cy)}
 .tag{display:inline-block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8ee7f2;border:1px solid rgba(46,242,255,.35);border-radius:6px;padding:2px 7px;margin-top:6px}
-.note{font:400 11px var(--mono);color:#5d6680;margin-top:14px}.note.center{text-align:center;grid-column:1/-1}
+.note{font:400 11px var(--mono);color:#8a95b4;margin-top:14px}.note.center{text-align:center;grid-column:1/-1}
 .scene-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:420px}
 /* scorebug */
 .scorebug{position:relative;display:flex;align-items:stretch;border-radius:14px;overflow:hidden;font:800 20px var(--disp);letter-spacing:.08em;text-transform:uppercase;transition:box-shadow .4s}
@@ -110,7 +110,7 @@ h1 .accent .ch{background:inherit;-webkit-background-clip:text;background-clip:t
 .sigs{list-style:none;margin-top:12px;border-top:1px dashed #9aa3b8;padding-top:10px;font-size:12px;display:grid;gap:4px}
 .sigs li{display:grid;grid-template-columns:90px 1fr 20px;gap:8px}.sigs em{font-style:normal;color:#0a9a5c;font-weight:700}
 .pstamp{right:-20px;bottom:40px;transform:rotate(-14deg)}
-.paper .note{color:#6c748a}
+.paper .note{color:#4c5468}
 /* verify */
 .flip{width:min(420px,100%);aspect-ratio:1.25;perspective:1200px}
 .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(180deg)}
@@ -154,7 +154,7 @@ h1 .accent .ch{background:inherit;-webkit-background-clip:text;background-clip:t
 .vm-coin span{font:700 12px var(--mono);letter-spacing:.24em;color:#8ee7f2}
 .vm-coin small{font:600 14px var(--mono);color:#e4c56d}
 .vm-cancel{color:var(--pa)!important;margin-top:16px}
-.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 40px;border-top:1px solid var(--line);font-size:13px;color:#5d6680}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:30px 0 40px;border-top:1px solid var(--line);font-size:13px;color:#8a95b4}
 @media (max-width:900px){
  .nav nav a:not(.btn):not(.keep){display:none}
  .nav nav a.keep{display:inline;font-size:13px}
@@ -215,7 +215,7 @@ body.page{background:radial-gradient(880px 520px at 92% -8%,rgba(79,124,255,.16)
 }
 /* "One app. One recording. One receipt." keep each line whole */
 .hero h1.kinetic{font-size:clamp(44px,7.4vw,128px)}
-.hero h1.kinetic .line{white-space:nowrap}
+.hero h1.kinetic .line{white-space:normal}
 /* mobile QA 2026-10-17: one compact two-row nav instead of a wrapped pill that covered the headline; 44px touch targets; 320px fit */
 @media (max-width:640px){
  .nav{flex-wrap:wrap;gap:4px 10px;border-radius:24px;padding:8px 10px 6px 14px}

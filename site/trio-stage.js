@@ -4,16 +4,33 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // 1. Monotonic QPC clock readout in hero bar
+  // 1. Monotonic QPC clock readout in hero bar (pauses when offscreen or hidden)
   const qpcEl = $('#qpc-clock');
   if (qpcEl) {
     const baseUs = 4819204000;
     const t0 = performance.now();
+    let qpcVisible = true;
+    let qpcRaf = 0;
     const tick = () => {
+      qpcRaf = 0;
       const us = baseUs + Math.round((performance.now() - t0) * 1000);
       qpcEl.textContent = `${String(us).replace(/\B(?=(\d{3})+(?!\d))/g, ',')} us`;
-      if (!RM) requestAnimationFrame(tick);
+      if (!RM && qpcVisible && !document.hidden) qpcRaf = requestAnimationFrame(tick);
     };
+    const startQpc = () => {
+      if (!RM && qpcVisible && !document.hidden && !qpcRaf) qpcRaf = requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => {
+        qpcVisible = e.isIntersecting;
+        if (!qpcVisible && qpcRaf) { cancelAnimationFrame(qpcRaf); qpcRaf = 0; }
+        else startQpc();
+      }).observe(qpcEl);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && qpcRaf) { cancelAnimationFrame(qpcRaf); qpcRaf = 0; }
+      else startQpc();
+    });
     tick();
   }
 
@@ -100,7 +117,7 @@
         verdictEl.dataset.state = 'pass';
         verdictEl.textContent = 'LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED';
         diffEl.classList.remove('is-broken');
-        diffEl.innerHTML = `<span>18/18 blocks + Ed25519 stamp <code>key_id 10ba682c8ad13513</code> (pinned)</span><span>receipt_sha256: <code>${INTACT_SHA.slice(0, 28)}…</code></span>`;
+        diffEl.innerHTML = `<span>18/18 blocks + Ed25519 example stamp <code>key_id 10ba682c8ad13513</code> (demo pinned)</span><span>receipt_sha256: <code>${INTACT_SHA.slice(0, 28)}…</code></span>`;
       } else {
         verdictEl.dataset.state = 'local';
         verdictEl.textContent = 'LOCAL CHAIN INTACT · NO EXTERNAL ANCHOR';
@@ -109,7 +126,7 @@
       }
       if (pinBtn) {
         pinBtn.setAttribute('aria-pressed', keyPinned ? 'true' : 'false');
-        pinBtn.textContent = keyPinned ? 'Pinned QorTime Key: 10ba682c8ad13513' : 'Pin QorTime Key (currently unpinned)';
+        pinBtn.textContent = keyPinned ? 'Example QorTime Key: 10ba682c8ad13513' : 'Pin Example Key (currently unpinned)';
       }
     };
 
@@ -143,13 +160,15 @@
     renderLab();
   }
 
-  // 6. Live 1 kHz Controller Oscilloscope (#scope-canvas)
+  // 6. Live 1 kHz Controller Oscilloscope (#scope-canvas, pauses when offscreen or hidden)
   const scope = $('#scope-canvas');
   if (scope) {
     const ctx = scope.getContext('2d');
     let visible = true;
+    let scopeRaf = 0;
     let t0 = performance.now();
     const drawScope = (now) => {
+      scopeRaf = 0;
       if (!ctx) return;
       const w = (scope.width = scope.clientWidth * Math.min(window.devicePixelRatio || 1, 2));
       const h = (scope.height = scope.clientHeight * Math.min(window.devicePixelRatio || 1, 2));
@@ -187,16 +206,25 @@
       drawTrace(h * 0.56, '#4f7cff', 20, h * 0.1, 1.4);
       drawTrace(h * 0.82, '#f0f4ff', 9, h * 0.08, 2.8);
 
-      if (visible && !RM) requestAnimationFrame(drawScope);
+      if (visible && !document.hidden && !RM) scopeRaf = requestAnimationFrame(drawScope);
+    };
+
+    const startScope = () => {
+      if (visible && !document.hidden && !RM && !scopeRaf) scopeRaf = requestAnimationFrame(drawScope);
     };
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => {
         visible = e.isIntersecting;
-        if (visible && !RM) requestAnimationFrame(drawScope);
+        if (!visible && scopeRaf) { cancelAnimationFrame(scopeRaf); scopeRaf = 0; }
+        else startScope();
       }).observe(scope);
     }
-    requestAnimationFrame(drawScope);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && scopeRaf) { cancelAnimationFrame(scopeRaf); scopeRaf = 0; }
+      else startScope();
+    });
+    scopeRaf = requestAnimationFrame(drawScope);
   }
 
   // 7. Interactive Quickstart Stepper on /watch/
@@ -208,7 +236,7 @@
     const copyBtn = $('#qs-copy', stepper);
     const STEPS = [
       {
-        cmd: 'qorcap.exe preflight --hand-dir D:\\QorCap\\practice-hand --bundle-dir "C:\\Users\\Contr\\Documents\\QorCap Practice"',
+        cmd: 'qorcap.exe preflight --hand-dir <HAND_DIR> --bundle-dir "<BUNDLE_DIR>"',
         desc: 'Read-only check: verifies disk headroom, folder permissions, and listen-only DualSense / DualSense Edge USB visibility before recording.',
       },
       {
@@ -265,11 +293,11 @@
 
   if ($$('h1 .line').length) {
     gsap.from('h1 .line', {
-      yPercent: 45,
-      opacity: 0,
-      duration: 0.9,
+      yPercent: 18,
+      duration: 0.7,
       ease: 'expo.out',
-      stagger: 0.09,
+      stagger: 0.07,
+      clearProps: 'transform',
     });
   }
 
