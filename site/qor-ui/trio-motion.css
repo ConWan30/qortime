@@ -1,0 +1,850 @@
+/* ==========================================================================
+   Qor Trio Motion — "One Clock, Three Strands" (/cap/ & /watch/)
+   Palette: Blue #4f7cff | Cyan #2ef2ff | White #f0f4ff (ZERO gold here)
+   Perf: Animates transform & opacity only. Full static fallback under no-JS
+   and prefers-reduced-motion: reduce.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Shared Trio Weave Divider (3 strands knotting)
+   -------------------------------------------------------------------------- */
+.trio-weave-divider {
+  position: relative;
+  width: min(100% - 2rem, var(--qor-max-w));
+  height: 44px;
+  margin: clamp(1.5rem, 3vw, 2.75rem) auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.trio-weave-divider svg {
+  width: 100%;
+  height: 44px;
+  display: block;
+}
+
+.tw-strand {
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.tw-strand--blue { stroke: rgba(79, 124, 255, 0.55); }
+.tw-strand--cyan { stroke: rgba(46, 242, 255, 0.65); }
+.tw-strand--white { stroke: rgba(240, 244, 255, 0.45); }
+
+.tw-knot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  border: 1.5px solid rgba(46, 242, 255, 0.72);
+  background: radial-gradient(circle, rgba(46, 242, 255, 0.25), rgba(6, 9, 19, 0.92) 70%);
+  display: grid;
+  place-items: center;
+}
+
+.tw-knot-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--qor-strand-white);
+}
+
+.tw-pulse {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 44px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 999px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.tw-pulse--blue {
+  background: linear-gradient(90deg, transparent, var(--qor-blue), transparent);
+}
+
+.tw-pulse--cyan {
+  background: linear-gradient(90deg, transparent, var(--qor-cyan), var(--qor-strand-white), transparent);
+}
+
+html.js.qor-motion .trio-weave-divider.is-live .tw-pulse--blue {
+  animation: tm-weave-travel 5.2s var(--qor-ease-in-out) infinite;
+}
+
+html.js.qor-motion .trio-weave-divider.is-live .tw-pulse--cyan {
+  animation: tm-weave-travel 5.2s var(--qor-ease-in-out) 1.6s infinite;
+}
+
+html.js.qor-motion .trio-weave-divider.is-live .tw-knot {
+  animation: tm-knot-breathe 3.6s var(--qor-ease-in-out) infinite;
+}
+
+@keyframes tm-weave-travel {
+  0% {
+    transform: translate3d(-60px, 0, 0);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(min(100vw, 74rem), 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes tm-knot-breathe {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.14);
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Hero Two-Column Stage Layout (/cap/ & /watch/)
+   -------------------------------------------------------------------------- */
+.trio-hero-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 36px) 0 12px;
+}
+
+.trio-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(22px, 3.5vw, 44px);
+  align-items: center;
+}
+
+.trio-hero-copy {
+  min-width: 0;
+}
+
+.trio-hero-copy .lede {
+  max-width: 56ch;
+}
+
+.trio-stage-card {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(79, 124, 255, 0.3);
+  background:
+    radial-gradient(ellipse 90% 60% at 85% 0%, rgba(46, 242, 255, 0.11), transparent 60%),
+    radial-gradient(ellipse 80% 55% at 15% 100%, rgba(79, 124, 255, 0.14), transparent 60%),
+    rgba(9, 14, 30, 0.88);
+  box-shadow: var(--qor-shadow-card);
+  overflow: hidden;
+}
+
+.trio-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  font: 600 11px/1.3 var(--qor-font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--qor-text-2);
+}
+
+.trio-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(46, 242, 255, 0.4);
+  background: rgba(46, 242, 255, 0.08);
+  color: var(--qor-cyan);
+  font: 700 11px/1.2 var(--qor-font-mono);
+  letter-spacing: 0.06em;
+}
+
+.trio-stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--qor-cyan);
+}
+
+.trio-domain-note {
+  margin-top: 10px;
+  font: 500 11.5px/1.4 var(--qor-font-mono);
+  color: var(--qor-text-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.trio-domain-note strong {
+  color: var(--qor-strand-white);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   3. /cap/ Hero Stage: HDMI Frame Lane + QPC Ruler + 1 kHz HID Lane
+   -------------------------------------------------------------------------- */
+.cap-lanes-box {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(155, 168, 199, 0.18);
+  background: rgba(4, 7, 18, 0.85);
+}
+
+.cap-lane {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cap-lane-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 600 11px/1.2 var(--qor-font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.cap-lane-meta--blue { color: #8fb0ff; }
+.cap-lane-meta--white { color: var(--qor-strand-white); }
+.cap-lane-meta--cyan { color: var(--qor-cyan); }
+
+.cap-track-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  background: rgba(11, 18, 40, 0.7);
+  padding: 7px 8px;
+}
+
+.cap-frame-stream {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  will-change: transform;
+}
+
+html.js.qor-motion .cap-clock-stage.is-live .cap-frame-stream {
+  animation: tm-frame-glide 7.5s linear infinite;
+}
+
+@keyframes tm-frame-glide {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.cap-frame-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(79, 124, 255, 0.55);
+  background: rgba(79, 124, 255, 0.16);
+  color: var(--qor-strand-white);
+  font: 600 11px/1.1 var(--qor-font-mono);
+  white-space: nowrap;
+}
+
+.cap-frame-tile i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--qor-blue);
+}
+
+/* Shared Monotonic QPC Tick Ruler */
+.cap-qpc-ruler {
+  position: relative;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(240, 244, 255, 0.24);
+  background: rgba(15, 23, 48, 0.65);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font: 600 10.5px/1 var(--qor-font-mono);
+  color: var(--qor-strand-white);
+}
+
+.cap-qpc-ticks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(240, 244, 255, 0.35) 0 1px,
+    transparent 1px 16px
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cap-qpc-sweep {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 56px;
+  background: linear-gradient(90deg, transparent, rgba(240, 244, 255, 0.42), transparent);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+html.js.qor-motion .cap-clock-stage.is-live .cap-qpc-sweep {
+  animation: tm-qpc-scan 3.4s linear infinite;
+}
+
+@keyframes tm-qpc-scan {
+  0% { transform: translate3d(-60px, 0, 0); opacity: 0; }
+  12%, 88% { opacity: 0.9; }
+  100% { transform: translate3d(460px, 0, 0); opacity: 0; }
+}
+
+.cap-hid-canvas {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid rgba(46, 242, 255, 0.28);
+  background: rgba(6, 12, 26, 0.85);
+}
+
+html:not(.js) .cap-hid-canvas {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(46, 242, 255, 0.72) 0 4px,
+      transparent 4px 10px,
+      rgba(240, 244, 255, 0.6) 10px 13px,
+      transparent 13px 20px
+    ) center / 100% 56% no-repeat,
+    rgba(6, 12, 26, 0.85);
+}
+
+/* Hash-Chain Seal Bar */
+.cap-chain-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cap-chain-link {
+  position: relative;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(46, 242, 255, 0.38);
+  background: rgba(8, 16, 36, 0.88);
+  font: 600 11px/1.35 var(--qor-font-mono);
+  transition: transform 0.28s var(--qor-ease-out), opacity 0.28s var(--qor-ease-out);
+  will-change: transform, opacity;
+}
+
+.cap-chain-link strong {
+  display: block;
+  color: var(--qor-strand-white);
+  font-size: 11px;
+  word-break: break-word;
+}
+
+.cap-chain-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--qor-cyan);
+  font-size: 10.5px;
+}
+
+.cap-chain-link.is-pulsing {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   4. /cap/ Scroll-Driven Convergence & Preflight Checklist
+   -------------------------------------------------------------------------- */
+.cap-scroll-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 22px;
+}
+
+.cap-converge-card,
+.cap-preflight-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cap-converge-diagram {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(79, 124, 255, 0.24);
+  background: rgba(4, 7, 18, 0.8);
+}
+
+.cap-strand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font: 600 11.5px/1.3 var(--qor-font-mono);
+  transition: transform 0.45s var(--qor-ease-out), opacity 0.45s var(--qor-ease-out);
+  will-change: transform, opacity;
+}
+
+.cap-strand-row--blue {
+  border: 1px solid rgba(79, 124, 255, 0.45);
+  background: rgba(79, 124, 255, 0.12);
+  color: var(--qor-strand-white);
+}
+
+.cap-strand-row--white {
+  border: 1px solid rgba(240, 244, 255, 0.35);
+  background: rgba(240, 244, 255, 0.08);
+  color: var(--qor-strand-white);
+}
+
+.cap-strand-row--cyan {
+  border: 1px solid rgba(46, 242, 255, 0.45);
+  background: rgba(46, 242, 255, 0.1);
+  color: var(--qor-cyan);
+}
+
+.cap-chain-nodes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cap-node {
+  padding: 9px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(46, 242, 255, 0.42);
+  background: rgba(9, 18, 40, 0.9);
+  text-align: center;
+  font: 600 11px/1.25 var(--qor-font-mono);
+  color: var(--qor-strand-white);
+  transition: transform 0.4s var(--qor-ease-out), opacity 0.4s var(--qor-ease-out);
+  will-change: transform, opacity;
+}
+
+.cap-node em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  color: var(--qor-cyan);
+  font-size: 10px;
+}
+
+/* Preflight Checklist (Cyan checks, NEVER gold) */
+.cap-pf-list {
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.cap-pf-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(46, 242, 255, 0.28);
+  background: rgba(6, 12, 28, 0.85);
+  font: 600 12px/1.35 var(--qor-font-mono);
+  transition: transform 0.38s var(--qor-ease-out), opacity 0.38s var(--qor-ease-out);
+  will-change: transform, opacity;
+}
+
+.cap-pf-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--qor-strand-white);
+}
+
+.cap-pf-tick {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(46, 242, 255, 0.65);
+  background: rgba(46, 242, 255, 0.14);
+  color: var(--qor-cyan);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.cap-pf-item[data-status="unknown"] {
+  border-color: rgba(155, 168, 199, 0.28);
+}
+
+.cap-pf-item[data-status="unknown"] .cap-pf-tick {
+  border-color: rgba(79, 124, 255, 0.65);
+  background: rgba(79, 124, 255, 0.14);
+  color: #a9bdff;
+}
+
+.cap-pf-status {
+  color: var(--qor-cyan);
+  font-size: 11px;
+}
+
+.cap-pf-item[data-status="unknown"] .cap-pf-status {
+  color: #a9bdff;
+}
+
+/* Opt-in Hash Stamp Handoff Band */
+.cap-handoff-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.cap-handoff-flow {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(46, 242, 255, 0.32);
+  background: rgba(4, 7, 18, 0.84);
+  font: 500 12px/1.4 var(--qor-font-mono);
+}
+
+.cap-handoff-step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 124, 255, 0.28);
+  background: rgba(11, 18, 40, 0.72);
+  color: var(--qor-strand-white);
+}
+
+.cap-handoff-step span:last-child {
+  color: var(--qor-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   5. /watch/ Hero Stage: Timeline Scrubber + Blooming Clip Fan
+   -------------------------------------------------------------------------- */
+.watch-scrubber-box {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(46, 242, 255, 0.26);
+  background: rgba(4, 7, 18, 0.86);
+}
+
+.watch-markers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.watch-marker-btn {
+  cursor: pointer;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(155, 168, 199, 0.26);
+  background: rgba(11, 18, 40, 0.78);
+  color: var(--qor-text-2);
+  font: 600 11px/1.2 var(--qor-font-mono);
+  text-align: center;
+  transition: transform 0.22s var(--qor-ease-out), opacity 0.22s ease;
+}
+
+.watch-marker-btn[aria-pressed="true"] {
+  border-color: var(--qor-cyan);
+  background: rgba(46, 242, 255, 0.14);
+  color: var(--qor-strand-white);
+}
+
+.watch-ruler-rail {
+  position: relative;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 124, 255, 0.32);
+  background:
+    linear-gradient(90deg, rgba(79, 124, 255, 0.14), rgba(46, 242, 255, 0.16), rgba(240, 244, 255, 0.08));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  font: 600 10.5px/1 var(--qor-font-mono);
+  color: var(--qor-strand-white);
+}
+
+.watch-playhead {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  width: 4px;
+  border-radius: 4px;
+  background: var(--qor-cyan);
+  transform: translate3d(150px, 0, 0);
+  transition: transform 0.55s var(--qor-ease-knot);
+  will-change: transform;
+}
+
+html:not(.js) .watch-playhead {
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.watch-clip-fan {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.watch-fan-card {
+  padding: 11px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(46, 242, 255, 0.35);
+  background: rgba(10, 17, 38, 0.92);
+  font: 600 11px/1.35 var(--qor-font-mono);
+  transition: transform 0.45s var(--qor-ease-knot), opacity 0.35s var(--qor-ease-out);
+  will-change: transform, opacity;
+}
+
+.watch-fan-card--blue { border-color: rgba(79, 124, 255, 0.55); }
+.watch-fan-card--white { border-color: rgba(240, 244, 255, 0.42); }
+.watch-fan-card--cyan { border-color: rgba(46, 242, 255, 0.58); }
+
+.watch-fan-tag {
+  display: inline-block;
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--qor-cyan);
+  margin-bottom: 4px;
+}
+
+.watch-fan-card--blue .watch-fan-tag { color: #9ab7ff; }
+.watch-fan-card--white .watch-fan-tag { color: var(--qor-strand-white); }
+
+.watch-fan-card strong {
+  display: block;
+  color: var(--qor-strand-white);
+  font-size: 11.5px;
+  word-break: break-word;
+}
+
+.watch-fan-card small {
+  display: block;
+  margin-top: 4px;
+  color: var(--qor-text-2);
+  font-size: 10.5px;
+}
+
+html.js.qor-motion .watch-scrubber-stage[data-moment="0"] .watch-fan-card:nth-child(1) {
+  transform: translate3d(0, -4px, 0) scale(1.02);
+}
+html.js.qor-motion .watch-scrubber-stage[data-moment="1"] .watch-fan-card:nth-child(2) {
+  transform: translate3d(0, -4px, 0) scale(1.02);
+}
+html.js.qor-motion .watch-scrubber-stage[data-moment="2"] .watch-fan-card:nth-child(3) {
+  transform: translate3d(0, -4px, 0) scale(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   6. /watch/ Scroll-Driven Bundle Assembly + Browser /check Pulse
+   -------------------------------------------------------------------------- */
+.watch-check-panel {
+  margin-top: 22px;
+}
+
+.watch-check-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.watch-check-step {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(46, 242, 255, 0.34);
+  background: rgba(6, 12, 28, 0.86);
+  font: 600 11.5px/1.35 var(--qor-font-mono);
+  transition: transform 0.38s var(--qor-ease-out), opacity 0.38s var(--qor-ease-out);
+  will-change: transform, opacity;
+}
+
+.watch-check-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.watch-check-badge {
+  color: var(--qor-cyan);
+  font-size: 10.5px;
+}
+
+.watch-check-step strong {
+  display: block;
+  color: var(--qor-strand-white);
+  margin-bottom: 3px;
+  word-break: break-word;
+}
+
+.watch-check-step span {
+  color: var(--qor-text-2);
+  font-size: 11px;
+}
+
+.watch-verdict-banner {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(46, 242, 255, 0.5);
+  background: rgba(46, 242, 255, 0.09);
+  color: var(--qor-cyan);
+  font: 700 12px/1.35 var(--qor-font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* --------------------------------------------------------------------------
+   7. JS-Gated Below-the-Fold Scroll Entrance (100% visible if no-JS / RM)
+   -------------------------------------------------------------------------- */
+html.js.qor-motion [data-tm-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.55s var(--qor-ease-out),
+    transform 0.55s var(--qor-ease-out);
+  transition-delay: var(--tm-delay, 0ms);
+}
+
+html.js.qor-motion [data-tm-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Explicit Static Fallback for No-JS & Reduced Motion */
+html:not(.js) [data-tm-reveal],
+html.rm [data-tm-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-pulse,
+  .tw-knot,
+  .cap-frame-stream,
+  .cap-qpc-sweep {
+    animation: none !important;
+  }
+  [data-tm-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .cap-chain-link,
+  .cap-strand-row,
+  .cap-node,
+  .cap-pf-item,
+  .watch-marker-btn,
+  .watch-playhead,
+  .watch-fan-card,
+  .watch-check-step {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Breakpoints (1440px, 768px, 375px — Zero Horizontal Overflow)
+   -------------------------------------------------------------------------- */
+@media (max-width: 980px) {
+  .trio-hero-grid,
+  .cap-scroll-grid,
+  .cap-handoff-card {
+    grid-template-columns: 1fr;
+  }
+  .watch-check-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .trio-hero-shell {
+    width: calc(100% - 32px);
+    padding-top: 16px;
+  }
+  .trio-stage-card {
+    padding: 14px;
+  }
+  .cap-chain-bar,
+  .watch-clip-fan,
+  .watch-check-list {
+    grid-template-columns: 1fr;
+  }
+  .cap-chain-nodes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .watch-markers {
+    grid-template-columns: 1fr;
+  }
+}

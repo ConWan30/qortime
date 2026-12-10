@@ -6,10 +6,18 @@
 <meta name="theme-color" content="#040712"><meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="../qor-ui/brand/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../qor-ui/brand/favicon-32.png"><link rel="apple-touch-icon" href="../qor-ui/brand/apple-touch-icon.png">
 <link rel="canonical" href="https://qortime.com/cap/">
+<meta property="og:type" content="website"><meta property="og:title" content="Capture — QorCap · HDMI + 1 kHz Controller Chain &amp; Preflight">
+<meta property="og:description" content="QorCap captures HDMI video and listen-only 1 kHz DualSense/DualSense Edge telemetry on one monotonic QPC clock, runs qorcap preflight, and issues opt-in QorTime hash stamps.">
+<meta property="og:url" content="https://qortime.com/cap/"><meta property="og:image" content="https://qortime.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qortime.com/assets/og.png">
+<meta name="twitter:title" content="Capture — QorCap · HDMI + 1 kHz Controller Chain &amp; Preflight">
+<meta name="twitter:description" content="HDMI frames and 1 kHz listen-only controller telemetry on one monotonic clock, sealed into SHA-256 chains.">
+<meta name="twitter:site" content="@QorTimeHQ">
 <link rel="stylesheet" href="../qor-ui/tokens.css"><link rel="stylesheet" href="../qor-ui/motion.css"><link rel="stylesheet" href="../qor-ui/nav.css"><link rel="stylesheet" href="../qor-ui/footer.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../qor-site.css">
 <link rel="stylesheet" href="../trio-observatory.css">
+<link rel="stylesheet" href="../qor-ui/trio-motion.css">
 </head><body class="page trio-body trio-blueprint-bg">
 <div class="grain" aria-hidden="true"></div>
 <header class="qor-nav" data-qor-nav data-active="capture"
@@ -53,56 +61,224 @@
 </header>
 
 <main>
-<section class="page-hero">
-  <p class="kicker"><span class="dot"></span> capture · hdmi + listen-only 1 kHz usb hid → hash chain → hash stamp</p>
-  <h1><span class="line">From capture card</span><br><span class="line accent">to cryptographic chain.</span></h1>
-  <p class="lede"><b>QorCap</b> is the lightweight Windows recorder in the Trio. It captures your HDMI feed alongside listen-only DualSense / DualSense Edge telemetry on one monotonic QPC clock — for any speedrun, shooter, sim, or competitive match.</p>
-  <div class="ctas">
-    <a class="btn mag" href="https://github.com/ConWan30/qorcap/releases/latest"><span>Download QorCap (Windows)</span></a>
-    <a class="btn ghost mag" href="../watch/#quickstart"><span>60s Trio Quickstart</span></a>
-    <a class="btn ghost mag" href="../"><span>Back to Hub</span></a>
+<section class="trio-hero-shell">
+  <div class="trio-hero-grid">
+    <div class="trio-hero-copy">
+      <p class="kicker"><span class="dot"></span> capture · hdmi + listen-only 1 kHz usb hid → hash chain → hash stamp</p>
+      <h1><span class="line">From capture card</span><span class="line accent">to cryptographic chain.</span></h1>
+      <p class="lede"><b>QorCap</b> is the lightweight Windows recorder in the Trio. It captures your HDMI feed alongside listen-only DualSense / DualSense Edge telemetry on one monotonic QPC clock — for any speedrun, shooter, sim, or competitive match.</p>
+      <div class="ctas">
+        <a class="btn mag" href="https://github.com/ConWan30/qorcap/releases/latest"><span>Download QorCap (Windows)</span></a>
+        <a class="btn ghost mag" href="../watch/#quickstart"><span>60s Trio Quickstart</span></a>
+        <a class="btn ghost mag" href="../"><span>Back to Hub</span></a>
+      </div>
+    </div>
+
+    <aside class="trio-stage-card cap-clock-stage" data-cap-stage aria-label="HDMI frame lane and 1 kHz controller timeline riding one monotonic QPC clock">
+      <div class="trio-stage-head">
+        <span>One Clock · Three Strands</span>
+        <span class="trio-stage-pill"><span class="trio-stage-dot" aria-hidden="true"></span><span data-tm-qpc>5,148,020,000 us</span></span>
+      </div>
+
+      <div class="cap-lanes-box">
+        <div class="cap-lane">
+          <div class="cap-lane-meta cap-lane-meta--blue"><span>HDMI Frame Lane</span><span>60 fps · YUY2 / NV12</span></div>
+          <div class="cap-track-viewport">
+            <div class="cap-frame-stream">
+              <span class="cap-frame-tile"><i></i>F01 · 0.0ms</span>
+              <span class="cap-frame-tile"><i></i>F02 · 16.7ms</span>
+              <span class="cap-frame-tile"><i></i>F03 · 33.3ms</span>
+              <span class="cap-frame-tile"><i></i>F04 · 50.0ms</span>
+              <span class="cap-frame-tile"><i></i>F05 · 66.7ms</span>
+              <span class="cap-frame-tile" aria-hidden="true"><i></i>F01 · 0.0ms</span>
+              <span class="cap-frame-tile" aria-hidden="true"><i></i>F02 · 16.7ms</span>
+              <span class="cap-frame-tile" aria-hidden="true"><i></i>F03 · 33.3ms</span>
+              <span class="cap-frame-tile" aria-hidden="true"><i></i>F04 · 50.0ms</span>
+              <span class="cap-frame-tile" aria-hidden="true"><i></i>F05 · 66.7ms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cap-lane">
+          <div class="cap-lane-meta cap-lane-meta--white"><span>Monotonic QPC Tick Ruler</span><span>Shared Clock</span></div>
+          <div class="cap-qpc-ruler">
+            <div class="cap-qpc-ticks" aria-hidden="true"></div>
+            <div class="cap-qpc-sweep" aria-hidden="true"></div>
+            <span>t + 0.0 ms</span>
+            <span>t + 16.7 ms</span>
+            <span>t + 33.3 ms</span>
+          </div>
+        </div>
+
+        <div class="cap-lane">
+          <div class="cap-lane-meta cap-lane-meta--cyan"><span>1 kHz Sealed Controller Timeline</span><span>Read-Only USB HID</span></div>
+          <canvas class="cap-hid-canvas" data-cap-hid-canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+
+      <div class="cap-chain-bar" aria-label="Hash-chain links sealing on the shared clock">
+        <div class="cap-chain-link" data-cap-link="0">
+          <strong>frame-chain.jsonl</strong>
+          <span>● SEALED · SHA-256</span>
+        </div>
+        <div class="cap-chain-link" data-cap-link="1">
+          <strong>hand_timeline.v0</strong>
+          <span>● SEALED · 1 s chunks</span>
+        </div>
+        <div class="cap-chain-link" data-cap-link="2">
+          <strong>receipt_head</strong>
+          <span>● SEALED · anchored</span>
+        </div>
+      </div>
+
+      <div class="trio-domain-note">
+        <span><strong>Clock domain:</strong> same clock domain; residual UNMEASURED</span>
+        <span>HID: listen-only</span>
+      </div>
+    </aside>
   </div>
 </section>
 
+<div class="trio-weave-divider" data-trio-weave aria-hidden="true">
+  <svg viewBox="0 0 960 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path class="tw-strand tw-strand--blue" d="M 0 10 C 260 10, 360 22, 480 22 C 600 22, 700 10, 960 10" />
+    <path class="tw-strand tw-strand--cyan" d="M 0 22 L 960 22" />
+    <path class="tw-strand tw-strand--white" d="M 0 34 C 260 34, 360 22, 480 22 C 600 22, 700 34, 960 34" />
+  </svg>
+  <span class="tw-knot"><span class="tw-knot-core"></span></span>
+  <span class="tw-pulse tw-pulse--blue"></span>
+  <span class="tw-pulse tw-pulse--cyan"></span>
+</div>
+
 <section class="hero-subgrid" id="pipeline">
+  <div class="act-tag">Signal Convergence &amp; Pre-Run Checks</div>
+  <h2 style="font-size:clamp(26px,3.2vw,40px);margin:0 0 18px">Lanes converge on one monotonic clock.</h2>
+
+  <div class="cap-scroll-grid">
+    <article class="beam-card cap-converge-card" data-cap-converge data-tm-reveal>
+      <div>
+        <div class="sw-kicker">Clock Convergence → Hash Chain</div>
+        <h3 style="margin:8px 0 12px">Two capture streams, four sealed links</h3>
+        <div class="cap-converge-diagram">
+          <div class="cap-strand-row cap-strand-row--blue">
+            <span>HDMI Video Segments</span>
+            <span>hls/seg_*.ts → SHA-256</span>
+          </div>
+          <div class="cap-strand-row cap-strand-row--white">
+            <span>Monotonic QPC Ruler</span>
+            <span>same clock domain; residual UNMEASURED</span>
+          </div>
+          <div class="cap-strand-row cap-strand-row--cyan">
+            <span>Sealed Controller Timeline</span>
+            <span>hand_raw.v0.bin (1 kHz, read-only)</span>
+          </div>
+        </div>
+      </div>
+      <div class="cap-chain-nodes" aria-label="Sequential hash chain links">
+        <div class="cap-node" data-tm-reveal style="--tm-delay:40ms">chk_00<em>genesis</em></div>
+        <div class="cap-node" data-tm-reveal style="--tm-delay:110ms">chk_01<em>prev → sha</em></div>
+        <div class="cap-node" data-tm-reveal style="--tm-delay:180ms">chk_02<em>1 s chunk</em></div>
+        <div class="cap-node" data-tm-reveal style="--tm-delay:250ms">head<em>sealed</em></div>
+      </div>
+    </article>
+
+    <article class="beam-card cap-preflight-card" data-tm-reveal style="--tm-delay:80ms">
+      <div>
+        <div class="sw-kicker">01 · Pre-Run Gate</div>
+        <h3 style="margin:8px 0 12px"><code>qorcap preflight</code></h3>
+        <ul class="cap-pf-list">
+          <li class="cap-pf-item" data-status="pass" data-tm-reveal style="--tm-delay:40ms">
+            <span class="cap-pf-left"><span class="cap-pf-tick" aria-hidden="true">✓</span><code>bundle_storage</code></span>
+            <span class="cap-pf-status">PASS · writable</span>
+          </li>
+          <li class="cap-pf-item" data-status="pass" data-tm-reveal style="--tm-delay:100ms">
+            <span class="cap-pf-left"><span class="cap-pf-tick" aria-hidden="true">✓</span><code>hand_storage</code></span>
+            <span class="cap-pf-status">PASS · 1 kHz headroom</span>
+          </li>
+          <li class="cap-pf-item" data-status="pass" data-tm-reveal style="--tm-delay:160ms">
+            <span class="cap-pf-left"><span class="cap-pf-tick" aria-hidden="true">✓</span><code>controller</code></span>
+            <span class="cap-pf-status">PASS · 054c:0ce6 / 054c:0df2</span>
+          </li>
+          <li class="cap-pf-item" data-status="unknown" data-tm-reveal style="--tm-delay:220ms">
+            <span class="cap-pf-left"><span class="cap-pf-tick" aria-hidden="true">i</span><code>declared_edge_settings</code></span>
+            <span class="cap-pf-status">DECLARED / UNKNOWN</span>
+          </li>
+        </ul>
+      </div>
+      <p style="margin:0;color:var(--trio-muted);font-size:13px">Read-only pre-run check: verifies storage headroom, folder permissions, and wired DualSense / DualSense Edge visibility before play starts.</p>
+    </article>
+  </div>
+
   <div class="bento-grid" data-stagger-group>
     <article class="beam-card" data-stagger-item>
       <div class="sw-kicker">01 · Pre-Run Gate</div>
-      <h2 style="margin:8px 0"><code>qorcap preflight</code></h2>
-      <p style="color:var(--trio-muted);font-size:14.5px">Checks bundle and 1 kHz hand storage headroom, folder permissions, ffmpeg readiness, and wired controller visibility (`DualSense 054c:0ce6` / `DualSense Edge 054c:0df2`) before play starts.</p>
+      <h3 style="margin:8px 0"><code>qorcap preflight</code></h3>
+      <p style="color:var(--trio-muted);font-size:14.5px">Checks bundle and 1 kHz hand storage headroom, folder permissions, and wired controller visibility (<code>DualSense 054c:0ce6</code> / <code>DualSense Edge 054c:0df2</code>) plus declared Edge settings before play starts.</p>
     </article>
     <article class="beam-card" data-stagger-item>
       <div class="sw-kicker">02 · Stream While Playing</div>
-      <h2 style="margin:8px 0">HDMI + 1 kHz Hand Timeline</h2>
-      <p style="color:var(--trio-muted);font-size:14.5px">Writes 1 s SHA-256 chunks (`hand_timeline.v0.jsonl`) paired with `hand_raw.v0.bin` and segment hashes (`frame-chain.jsonl`). Strictly read-only on USB HID — zero rumble or firmware writes.</p>
+      <h3 style="margin:8px 0">HDMI + 1 kHz Hand Timeline</h3>
+      <p style="color:var(--trio-muted);font-size:14.5px">Writes 1 s SHA-256 chunks (<code>hand_timeline.v0.jsonl</code>) paired with <code>hand_raw.v0.bin</code> and segment hashes (<code>frame-chain.jsonl</code>). Strictly read-only on USB HID — zero rumble or firmware writes.</p>
     </article>
     <article class="beam-card" data-stagger-item>
       <div class="sw-kicker">03 · Opt-In Anchor</div>
-      <h2 style="margin:8px 0"><code>qorcap hash-stamp</code></h2>
-      <p style="color:var(--trio-muted);font-size:14.5px">Sends only SHA-256 session heads (`hand_timeline_head`, `hand_timeline_sha256`, `frame_chain_head`, `receipt_sha256`) to QorTime `/aux/v1/hash-stamp` and writes a local verified `hash_stamp.v1.json`.</p>
+      <h3 style="margin:8px 0"><code>qorcap hash-stamp</code></h3>
+      <p style="color:var(--trio-muted);font-size:14.5px">Sends only SHA-256 session heads (<code>hand_timeline_head</code>, <code>hand_timeline_sha256</code>, <code>frame_chain_head</code>, <code>receipt_sha256</code>) to QorTime <code>/aux/v1/hash-stamp</code> and writes a local verified <code>hash_stamp.v1.json</code>.</p>
     </article>
   </div>
 </section>
 
-<section class="hero-subgrid" id="games" style="padding-top:28px">
-  <div class="cards dual-rail">
-    <div class="beam-card">
+<div class="trio-weave-divider" data-trio-weave aria-hidden="true">
+  <svg viewBox="0 0 960 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path class="tw-strand tw-strand--blue" d="M 0 10 C 260 10, 360 22, 480 22 C 600 22, 700 10, 960 10" />
+    <path class="tw-strand tw-strand--cyan" d="M 0 22 L 960 22" />
+    <path class="tw-strand tw-strand--white" d="M 0 34 C 260 34, 360 22, 480 22 C 600 22, 700 34, 960 34" />
+  </svg>
+  <span class="tw-knot"><span class="tw-knot-core"></span></span>
+  <span class="tw-pulse tw-pulse--blue"></span>
+  <span class="tw-pulse tw-pulse--cyan"></span>
+</div>
+
+<section class="hero-subgrid" id="games" style="padding-top:12px">
+  <div class="act-tag">Supported Workflows</div>
+  <h2 style="font-size:clamp(26px,3.2vw,40px);margin:0 0 18px">Game-agnostic core, optional game readers.</h2>
+  <div class="cards dual-rail" style="margin-top:0">
+    <div class="beam-card" data-tm-reveal>
       <div class="act-tag">Game-Agnostic Core</div>
       <h3>Speedruns, Shooters, Sims &amp; Teleoperation</h3>
-      <p style="color:var(--trio-muted)">Video frames + controller input timing do not require game-specific integration. Export any disputed moment into a scrubbed <code>.qormoment.tar</code> with QorStream Watch (`../watch/`) and verify offline in <code>/check</code>.</p>
+      <p style="color:var(--trio-muted)">Video frames + controller input timing do not require game-specific integration. Export any disputed moment into a scrubbed <code>.qormoment.tar</code> with <a href="../watch/">QorStream Watch</a> (<code>/watch/</code>) and verify offline in <code>/check</code>.</p>
     </div>
-    <div class="beam-card">
+    <div class="beam-card" data-tm-reveal style="--tm-delay:80ms">
       <div class="act-tag">Optional Game Modules</div>
       <h3>Madden NFL 27 &amp; Call of Duty Practice Readers</h3>
-      <p style="color:var(--trio-muted)">QorCap also ships optional game-specific modules: the <b>Madden NFL 27</b> referee scorebug/challenge pipeline (required for referee-VERIFIED gold receipts) and a non-gold <b>Call of Duty</b> practice telemetry module.</p>
+      <p style="color:var(--trio-muted)">QorCap also ships optional game-specific modules: the <b>Madden NFL 27</b> referee scorebug/challenge pipeline (required for referee-VERIFIED gold receipts) and a non-gold, info-only <b>Call of Duty</b> practice telemetry module.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hero-subgrid" id="handoff" style="padding-top:24px">
+  <div class="beam-card cap-handoff-card" data-tm-reveal>
+    <div>
+      <div class="act-tag">Opt-In Handoff · Zero Video Egress</div>
+      <h2 style="font-size:clamp(24px,3vw,36px);margin:0 0 10px">Hand off digests to QorTime Receipts &amp; Verifier.</h2>
+      <p style="color:var(--trio-muted);margin-bottom:16px">Keep your video and raw controller binary local. When you want an external timestamp, <code>qorcap hash-stamp</code> transmits under 1 KB of canonical SHA-256 heads and verifies the returned Ed25519 signature into <code>hash_stamp.v1.json</code>.</p>
+      <div class="ctas">
+        <a class="btn mag" href="../verify/"><span>Open Receipt Verifier</span></a>
+        <a class="btn ghost mag" href="../watch/"><span>Explore QorStream Watch</span></a>
+      </div>
+    </div>
+    <div class="cap-handoff-flow" aria-label="Hash stamp handoff pipeline">
+      <div class="cap-handoff-step"><span>1. Local Heads</span><span>hand_timeline_head + frame_chain_head</span></div>
+      <div class="cap-handoff-step"><span>2. QorTime API</span><span>POST /aux/v1/hash-stamp (&lt; 1 KB)</span></div>
+      <div class="cap-handoff-step"><span>3. Sealed Output</span><span>hash_stamp.v1.json · Ed25519 PASS</span></div>
     </div>
   </div>
 </section>
 
 <section class="hero-subgrid" id="limits" style="padding-bottom:64px">
-  <div class="beam-card limits">
+  <div class="beam-card limits" data-tm-reveal>
     <h2 style="margin:0 0 10px">Honest Limits</h2>
-    <p style="color:var(--trio-muted)">QorCap establishes a SHA-256 link between observed HDMI frames and read-only USB reports from that capture session. It does not claim hardware operator identity, protect against pre-capture adapter injection upstream of the capture card, or substitute for an external QorTime key when stamped unpinned.</p>
+    <p style="color:var(--trio-muted)">QorCap establishes a SHA-256 link between observed HDMI frames and read-only USB reports from that capture session on the same clock domain (residual UNMEASURED). It does not show who held the controller, protect against pre-capture adapter injection upstream of the capture card, or substitute for an external QorTime key when stamped unpinned.</p>
   </div>
 </section>
 </main>
@@ -148,6 +324,7 @@
   import "../qor-ui/nav.js";
   import "../qor-ui/footer.js";
   import { initReveal, initSectionTransitions } from "../qor-ui/motion.js";
+  import "../qor-ui/trio-motion.js";
   initReveal();
   initSectionTransitions();
   document.documentElement.classList.add("qor-motion");

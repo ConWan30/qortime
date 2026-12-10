@@ -48,7 +48,7 @@
   --trio-blue: #4f7cff;
   --trio-white: #f0f4ff;
   --trio-muted: #95a4c8;
-  --trio-dim: #66759c;
+  --trio-dim: #8896b8;
   --trio-fail: #ff9a7a;
 }
 
@@ -128,6 +128,8 @@ main {
 /* Conic Beam Glass Card */
 .beam-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: var(--trio-panel);
   border: 1px solid var(--trio-hair);
   border-radius: 18px;
@@ -604,6 +606,7 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
   padding: 14px 16px;
   border-radius: 12px;
   border: 1px solid rgba(79, 124, 255, 0.35);
@@ -613,10 +616,25 @@ main {
   overflow-x: auto;
 }
 
+.code-cmd code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 .hero-subgrid {
   max-width: 1180px;
   margin: 0 auto;
   padding: 28px 28px 16px;
+}
+
+@media (max-width: 640px) {
+  .hero-subgrid {
+    padding: 20px 16px 12px;
+  }
+  .tamper-lab {
+    padding: 18px 16px;
+  }
 }
 
 @media (max-width: 900px) {

@@ -6,10 +6,18 @@
 <meta name="theme-color" content="#040712"><meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="../qor-ui/brand/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../qor-ui/brand/favicon-32.png"><link rel="apple-touch-icon" href="../qor-ui/brand/apple-touch-icon.png">
 <link rel="canonical" href="https://qortime.com/watch/">
+<meta property="og:type" content="website"><meta property="og:title" content="Watch — QorStream · Scrubbed Moment Bundles &amp; Browser /check">
+<meta property="og:description" content="QorStream exports scrubbed ±6 s .qormoment.tar archives and verifies segments, frame chains, controller chunks, and Ed25519 QorTime hash stamps offline in any browser.">
+<meta property="og:url" content="https://qortime.com/watch/"><meta property="og:image" content="https://qortime.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qortime.com/assets/og.png">
+<meta name="twitter:title" content="Watch — QorStream · Scrubbed Moment Bundles &amp; Browser /check">
+<meta name="twitter:description" content="Scrubbed ±6 s .qormoment.tar bundles and zero-upload WebCrypto /check verification in 60 seconds.">
+<meta name="twitter:site" content="@QorTimeHQ">
 <link rel="stylesheet" href="../qor-ui/tokens.css"><link rel="stylesheet" href="../qor-ui/motion.css"><link rel="stylesheet" href="../qor-ui/nav.css"><link rel="stylesheet" href="../qor-ui/footer.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../qor-site.css">
 <link rel="stylesheet" href="../trio-observatory.css">
+<link rel="stylesheet" href="../qor-ui/trio-motion.css">
 </head><body class="page trio-body trio-blueprint-bg">
 <div class="grain" aria-hidden="true"></div>
 <header class="qor-nav" data-qor-nav data-active="watch"
@@ -53,19 +61,79 @@
 </header>
 
 <main>
-<section class="page-hero">
-  <p class="kicker"><span class="dot"></span> watch · self-hosted replay + .qormoment.tar + browser /check</p>
-  <h1><span class="line">One clip bundle.</span><br><span class="line accent">Verified offline in 60s.</span></h1>
-  <p class="lede"><b>QorStream</b> is the third Trio pillar: a loopback replay &amp; verification server that exports scrubbed <code>±6 s</code> <b><code>.qormoment.tar</code></b> archives and verifies segments, frame chains, controller chunks, and Ed25519 QorTime hash stamps in any browser with zero uploads.</p>
-  <div class="ctas">
-    <a class="btn mag" href="https://github.com/ConWan30/qorstream"><span>QorStream on GitHub</span></a>
-    <a class="btn ghost mag" href="#quickstart"><span>60-Second Quickstart</span></a>
-    <a class="btn ghost mag" href="../verify/"><span>Open QorTime Verifier</span></a>
+<section class="trio-hero-shell">
+  <div class="trio-hero-grid">
+    <div class="trio-hero-copy">
+      <p class="kicker"><span class="dot"></span> watch · self-hosted replay + .qormoment.tar + browser /check</p>
+      <h1><span class="line">One clip bundle.</span><span class="line accent">Verified offline in 60s.</span></h1>
+      <p class="lede"><b>QorStream</b> is the third Trio pillar: a loopback replay &amp; verification server that exports scrubbed <code>±6 s</code> <b><code>.qormoment.tar</code></b> archives and verifies segments, frame chains, controller chunks, and Ed25519 QorTime hash stamps in any browser with zero uploads.</p>
+      <div class="ctas">
+        <a class="btn mag" href="https://github.com/ConWan30/qorstream"><span>QorStream on GitHub</span></a>
+        <a class="btn ghost mag" href="#quickstart"><span>60-Second Quickstart</span></a>
+        <a class="btn ghost mag" href="../verify/"><span>Open QorTime Verifier</span></a>
+      </div>
+    </div>
+
+    <aside class="trio-stage-card watch-scrubber-stage" data-watch-stage data-moment="1" aria-label="Timeline scrubber fanning out scrubbed moment bundle cards">
+      <div class="trio-stage-head">
+        <span>Loopback Replay · ±6 s Scrubber</span>
+        <span class="trio-stage-pill"><span class="trio-stage-dot" aria-hidden="true"></span><span data-watch-time>t = 12.0 s · SCRUBBED</span></span>
+      </div>
+
+      <div class="watch-scrubber-box">
+        <div class="watch-markers" role="group" aria-label="Select moment marker">
+          <button type="button" class="watch-marker-btn" data-watch-marker="0" aria-pressed="false">M1 · t = 04 s</button>
+          <button type="button" class="watch-marker-btn" data-watch-marker="1" aria-pressed="true">M2 · t = 12 s</button>
+          <button type="button" class="watch-marker-btn" data-watch-marker="2" aria-pressed="false">M3 · t = 28 s</button>
+        </div>
+
+        <div class="watch-ruler-rail" data-watch-rail>
+          <div class="watch-playhead" data-watch-playhead aria-hidden="true"></div>
+          <span>−6 s window</span>
+          <span>t0 marker</span>
+          <span>+6 s window</span>
+        </div>
+
+        <div class="watch-clip-fan">
+          <div class="watch-fan-card watch-fan-card--blue">
+            <span class="watch-fan-tag">Video Strand</span>
+            <strong>hls/seg_*.ts</strong>
+            <small>Unedited ±6 s source bytes</small>
+          </div>
+          <div class="watch-fan-card watch-fan-card--white">
+            <span class="watch-fan-tag">Clock Strand</span>
+            <strong>frame-chain.jsonl</strong>
+            <small>Full genesis SHA-256 chain</small>
+          </div>
+          <div class="watch-fan-card watch-fan-card--cyan">
+            <span class="watch-fan-tag">Input Strand</span>
+            <strong>hand_timeline.moment</strong>
+            <small>Sealed Controller Timeline</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="trio-domain-note">
+        <span><strong>Clock domain:</strong> same clock domain; residual UNMEASURED</span>
+        <span>0 pad_id · 0 local paths</span>
+      </div>
+    </aside>
   </div>
 </section>
 
+<div class="trio-weave-divider" data-trio-weave aria-hidden="true">
+  <svg viewBox="0 0 960 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path class="tw-strand tw-strand--blue" d="M 0 10 C 260 10, 360 22, 480 22 C 600 22, 700 10, 960 10" />
+    <path class="tw-strand tw-strand--cyan" d="M 0 22 L 960 22" />
+    <path class="tw-strand tw-strand--white" d="M 0 34 C 260 34, 360 22, 480 22 C 600 22, 700 34, 960 34" />
+  </svg>
+  <span class="tw-knot"><span class="tw-knot-core"></span></span>
+  <span class="tw-pulse tw-pulse--blue"></span>
+  <span class="tw-pulse tw-pulse--cyan"></span>
+</div>
+
 <section class="hero-subgrid" id="quickstart">
-  <div class="beam-card" id="qs-stepper">
+  <div class="beam-card" id="qs-stepper" data-tm-reveal>
     <div class="act-tag">Interactive Walkthrough · 60-Second Verification Flow</div>
     <h2 style="margin:0 0 12px">Capture → Stamp → Export → Verify</h2>
     <div class="stepper-tabs" role="tablist" aria-label="60-second verification steps">
@@ -76,16 +144,30 @@
       <button type="button" class="stepper-tab" role="tab" aria-selected="false">05 Browser /check</button>
     </div>
     <div class="code-cmd">
-      <code id="qs-cmd">qorcap.exe preflight</code>
+      <code id="qs-cmd">qorcap.exe preflight --hand-dir &lt;HAND_DIR&gt; --bundle-dir "&lt;BUNDLE_DIR&gt;"</code>
       <button type="button" class="btn" id="qs-copy">Copy</button>
     </div>
-    <p id="qs-desc" style="margin:12px 0 0;color:var(--trio-muted);font-size:14.5px"></p>
+    <p id="qs-desc" style="margin:12px 0 0;color:var(--trio-muted);font-size:14.5px">Read-only check: verifies disk headroom, folder permissions, and listen-only DualSense / DualSense Edge USB visibility before recording.</p>
   </div>
 </section>
 
-<section class="hero-subgrid" id="bundle" style="padding-top:32px;padding-bottom:64px">
+<div class="trio-weave-divider" data-trio-weave aria-hidden="true">
+  <svg viewBox="0 0 960 44" fill="none" preserveAspectRatio="none" aria-hidden="true">
+    <path class="tw-strand tw-strand--blue" d="M 0 10 C 260 10, 360 22, 480 22 C 600 22, 700 10, 960 10" />
+    <path class="tw-strand tw-strand--cyan" d="M 0 22 L 960 22" />
+    <path class="tw-strand tw-strand--white" d="M 0 34 C 260 34, 360 22, 480 22 C 600 22, 700 34, 960 34" />
+  </svg>
+  <span class="tw-knot"><span class="tw-knot-core"></span></span>
+  <span class="tw-pulse tw-pulse--blue"></span>
+  <span class="tw-pulse tw-pulse--cyan"></span>
+</div>
+
+<section class="hero-subgrid" id="bundle" style="padding-top:12px">
+  <div class="act-tag">Bundle Assembly &amp; Offline Verification</div>
+  <h2 style="font-size:clamp(26px,3.2vw,40px);margin:0 0 18px">Scrubbed bundle assembly &amp; browser <code>/check</code>.</h2>
+
   <div class="act-grid" data-stagger-group>
-    <div class="beam-card tar-capsule" data-stagger-item>
+    <div class="beam-card tar-capsule" data-watch-tar data-stagger-item>
       <div class="act-tag">Bundle Contents · qorstream.moment_bundle.v0</div>
       <div class="tar-layer"><span>manifest.json</span><span>Schema + expected SHA-256 pointers</span></div>
       <div class="tar-layer"><span>receipt.json</span><span>Redacted viewer receipt copy</span></div>
@@ -96,11 +178,58 @@
     </div>
     <div class="beam-card" data-stagger-item>
       <div class="act-tag">Two Ways Moderators Verify</div>
-      <h2 style="margin:0 0 10px">Zero-Upload Browser or CLI</h2>
+      <h3 style="margin:0 0 10px">Zero-Upload Browser or CLI</h3>
       <p style="color:var(--trio-muted)">Drop any <code>.qormoment.tar</code> directly onto <b>/check</b> in a browser (no server requests made) or verify from a terminal:</p>
       <div class="code-cmd" style="margin:12px 0"><code>node tools/check_bundle.mjs clip.qormoment.tar --trusted-stamp-key &lt;key_id&gt;</code></div>
       <p style="color:var(--trio-muted);font-size:14px">Share a pre-pinned URL cleanly with <code>/check/&lt;match_id&gt;?t=12&amp;k=&lt;key_id&gt;</code>, copy the plain-text verification summary with <b>Copy summary</b>, or download a <code>.qormoment.tar</code> directly after a server check.</p>
       <div class="ctas" style="margin-top:14px"><a class="btn ghost mag" href="../cap/"><span>Back to Capture (QorCap)</span></a><a class="btn ghost mag" href="../"><span>Back to Trio Hub</span></a></div>
+    </div>
+  </div>
+
+  <div class="beam-card watch-check-panel" data-tm-reveal>
+    <div class="act-tag">Zero-Upload WebCrypto /check Chain</div>
+    <h3 style="margin:0 0 6px">Four deterministic checks inside your browser</h3>
+    <p style="margin:0;color:var(--trio-muted);font-size:14px">Every check runs locally on the dropped archive bytes — cyan check states only (no gold on practice or watch verification views).</p>
+
+    <ol class="watch-check-list">
+      <li class="watch-check-step" data-tm-reveal style="--tm-delay:40ms">
+        <div class="watch-check-head"><span>01</span><span class="watch-check-badge">✓ PASS</span></div>
+        <strong>manifest.json</strong>
+        <span>Schema &amp; expected SHA-256 pointers</span>
+      </li>
+      <li class="watch-check-step" data-tm-reveal style="--tm-delay:100ms">
+        <div class="watch-check-head"><span>02</span><span class="watch-check-badge">✓ PASS</span></div>
+        <strong>hls/seg_*.ts + chain</strong>
+        <span>Segment bytes match genesis links</span>
+      </li>
+      <li class="watch-check-step" data-tm-reveal style="--tm-delay:160ms">
+        <div class="watch-check-head"><span>03</span><span class="watch-check-badge">✓ PASS</span></div>
+        <strong>hand_timeline.moment</strong>
+        <span>Sealed Controller Timeline (±6 s)</span>
+      </li>
+      <li class="watch-check-step" data-tm-reveal style="--tm-delay:220ms">
+        <div class="watch-check-head"><span>04</span><span class="watch-check-badge">✓ PASS</span></div>
+        <strong>hash_stamp.v1.json</strong>
+        <span>Ed25519 signature verified (?k=)</span>
+      </li>
+    </ol>
+
+    <div class="watch-verdict-banner">
+      <span>LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED</span>
+      <span>WebCrypto · 0 bytes uploaded</span>
+    </div>
+  </div>
+</section>
+
+<section class="hero-subgrid" id="watch-cta" style="padding-top:20px;padding-bottom:64px">
+  <div class="beam-card" data-tm-reveal>
+    <div class="act-tag">Next Step</div>
+    <h2 style="font-size:clamp(24px,3vw,36px);margin:0 0 10px">Verify any receipt or moment bundle offline.</h2>
+    <p style="color:var(--trio-muted);max-width:64ch;margin-bottom:16px">Inspect a signed receipt in the browser verifier, review capture preflight &amp; 1 kHz chaining in QorCap, or return to the Trio Hub tamper lab. Same clock domain; residual UNMEASURED.</p>
+    <div class="ctas">
+      <a class="btn mag" href="../verify/"><span>Open QorTime Verifier</span></a>
+      <a class="btn ghost mag" href="../cap/"><span>Capture with QorCap</span></a>
+      <a class="btn ghost mag" href="../"><span>Back to Trio Hub</span></a>
     </div>
   </div>
 </section>
@@ -147,6 +276,7 @@
   import "../qor-ui/nav.js";
   import "../qor-ui/footer.js";
   import { initReveal, initSectionTransitions } from "../qor-ui/motion.js";
+  import "../qor-ui/trio-motion.js";
   initReveal();
   initSectionTransitions();
   document.documentElement.classList.add("qor-motion");
