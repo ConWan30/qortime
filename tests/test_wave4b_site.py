@@ -81,7 +81,9 @@ def test_wave4b_css_reduced_motion_and_js_syntax():
     for css_path in (SITE / "wave4b-observatory.css", SITE / "record-pack/record-pack.css"):
         assert "prefers-reduced-motion" in css_path.read_text(encoding="utf-8"), css_path
     js_src = (SITE / "wave4b-observatory.js").read_text(encoding="utf-8")
-    assert ".hidden =" not in js_src or "card.hidden =" in js_src
+    for line in js_src.splitlines():
+        if ".hidden =" in line:
+            assert line.strip().startswith("card.hidden ="), f"unexpected .hidden = usage: {line}"
     node = shutil.which("node")
     if node:
         proc = subprocess.run([node, "--check", str(SITE / "wave4b-observatory.js")], capture_output=True, text=True)

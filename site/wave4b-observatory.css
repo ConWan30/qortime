@@ -596,7 +596,8 @@
   color: var(--qor-text-2);
 }
 
-.w4b-seal-readout b {
+.w4b-seal-readout b,
+.w4b-seal-readout strong {
   color: var(--qor-cyan);
 }
 

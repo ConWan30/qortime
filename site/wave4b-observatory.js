@@ -6,19 +6,19 @@ const RM = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function initBeamSpotlights() {
   if (RM() || !window.matchMedia("(pointer: fine)").matches) return;
-  document.querySelectorAll(".beam-card").forEach((card) => {
-    if (card.dataset.w4bBeam === "true") return;
-    card.dataset.w4bBeam = "true";
-    card.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
-        card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
-      },
-      { passive: true }
-    );
-  });
+  if (document.documentElement.dataset.w4bBeamBound === "true") return;
+  document.documentElement.dataset.w4bBeamBound = "true";
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      const card = e.target?.closest?.(".beam-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+      card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+    },
+    { passive: true }
+  );
 }
 
 function initMatchesLedger() {
@@ -163,7 +163,8 @@ function initPackDissector() {
   const svgLayers = Array.from(root.querySelectorAll("[data-w4b-svg-stratum]"));
   const detailTitle = root.querySelector("[data-w4b-dissector-title]");
   const detailBody = root.querySelector("[data-w4b-dissector-body]");
-  const cards = Array.from(document.querySelectorAll(".rp-manifest article"));
+  const firstManifest = document.querySelector(".rp-manifest");
+  const cards = firstManifest ? Array.from(firstManifest.querySelectorAll("article")) : [];
 
   const selectLayer = (idx) => {
     const info = layers[Number(idx)] || layers[0];
