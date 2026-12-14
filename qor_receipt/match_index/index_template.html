@@ -1,48 +1,196 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>QorTime · Matches</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#04080f">
-<meta name="description" content="Match pages generated from QorCap recordings and signed QorTime receipts: score timeline, proof chain, burst frames, highlight clips.">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<style>
-:root{--bg:#04080f;--panel:rgba(12,22,40,.62);--line:rgba(120,170,220,.13);--line2:rgba(120,170,220,.22);--ink:#e3edf8;--mute:#8291a8;--dim:#56647b;
---aqua:#3fe0d0;--aqua2:#1aa89b;--gold:#f0c95c;--warn:#f39a6b;--ease:cubic-bezier(.2,.8,.2,1);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% -10%,#0b1a33 0%,var(--bg) 60%);color:var(--ink);
-font:14px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden}
-.au{position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(60px);opacity:.5;
-background:radial-gradient(30% 30% at 20% 25%,rgba(63,224,208,.35),transparent 70%),radial-gradient(35% 35% at 80% 15%,rgba(40,90,200,.35),transparent 70%),radial-gradient(30% 30% at 60% 90%,rgba(26,168,155,.3),transparent 70%);
-animation:drift 24s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate3d(3%,-2%,0) rotate(4deg) scale(1.05)}}
-a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(14px,3vw,32px) 48px}
-.glass{background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);
-box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 20px 50px -30px rgba(0,0,0,.8)}
-nav{display:flex;align-items:center;gap:18px;padding:18px 0;flex-wrap:wrap}.brand{display:inline-flex;align-items:center;min-height:44px;font-weight:750;letter-spacing:.22em;font-size:12px;text-decoration:none}.brand span{color:var(--aqua)}.brand .mark{flex:none;margin-right:10px;width:24px;height:24px}
-nav .lk{margin-left:auto;display:flex;gap:16px;font-size:13px;color:var(--mute)}nav .lk a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;padding:10px 2px}nav .lk a:hover{color:var(--aqua)}
-h1{font:800 clamp(34px,6vw,64px)/1.02 ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;margin:28px 0 10px}h1 em{font-style:normal;color:var(--aqua)}
-.lede{color:var(--mute);max-width:720px;margin:0 0 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.mc{display:block;text-decoration:none;padding:18px 20px;transition:transform .5s var(--ease),border-color .3s;opacity:0;transform:translateY(16px);animation:in .8s var(--ease) forwards}
-.mc:nth-child(2){animation-delay:.08s}.mc:nth-child(3){animation-delay:.16s}.mc:nth-child(4){animation-delay:.24s}
-@keyframes in{to{opacity:1;transform:none}}
-.mc:hover{transform:translateY(-4px);border-color:rgba(63,224,208,.45)}.mc:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--mute);white-space:nowrap}
-.tag.a{color:var(--aqua);border-color:rgba(63,224,208,.45)}.tag.g{color:var(--gold);border-color:rgba(240,201,92,.55)}.tag.w{color:var(--warn);border-color:rgba(243,154,107,.45)}.tag.x{color:#ff6d6d;border-color:rgba(255,109,109,.55)}
-.sc{font:750 54px/1 var(--mono);margin:16px 0 4px}.sc i{font-style:normal;opacity:.4;margin:0 .15em}
-.lockg{color:var(--gold);text-shadow:0 0 18px rgba(240,201,92,.35)}.unl{color:var(--aqua);text-shadow:0 0 14px rgba(63,224,208,.25)}
-.sub{color:var(--mute);font-size:12px}.meta{display:flex;gap:14px;margin-top:14px;font-size:12px;color:#b8c7da;flex-wrap:wrap}
-.mono{font-family:var(--mono);font-size:11px}.id{color:var(--dim);margin-top:10px;word-break:break-all}.miss{color:var(--warn);font-style:italic}
-.note{margin-top:34px;padding:16px 20px;color:var(--mute);font-size:12.5px}.note b{color:var(--ink)}
-@media (pointer:coarse),(max-width:640px){.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,19,35,.88)}.au{animation:none}}
-@media (max-width:420px){nav{gap:6px}nav .lk{gap:8px}nav .lk a{padding:10px 0;min-width:44px;justify-content:center}.brand .mark{width:20px;height:20px;margin-right:8px}}@media (max-width:380px){nav .lk{font-size:12.5px}} /* keep the mark and three links on one row at 360 */
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mc{opacity:1;transform:none}}
-</style></head><body><div class="au" aria-hidden="true"></div>
-<div class="wrap">
-<nav><a class="brand" href="../"><img class="mark" src="../assets/logo.svg" alt="" width="24" height="24">QOR<span>TIME</span></a><div class="lk"><a href="../challenge/">Challenges</a><a href="../verify/">Verifier</a><a href="../how-it-works/">How it works</a></div></nav>
-<h1>Every match, <em>on the record.</em></h1>
-<p class="lede">Each page is generated from a QorCap recording and its signed receipt: the score timeline and the checkpoint chain. Burst frames and highlight clips appear when that footage is published. The receipt status shown is the one the QorTime verifier computes with the receipt's referee key pinned, never the receipt's own claim. Pages are published only for matches that have a receipt.</p>
-<p class="lbl" style="margin:0 0 12px">__N__ published</p>
-<div class="grid">
+<!doctype html>
+<html lang="en" data-qor-site="receipts"><head>
+<meta charset="utf-8"><script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("qor-motion"))h.classList.remove("js")},3000)</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QorTime · Matches</title>
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#040712">
+<meta name="description" content="Match pages generated from QorCap recordings and signed QorTime receipts: score timeline, hash chain, burst frames, highlight clips.">
+<link rel="canonical" href="https://qortime.com/matches/">
+<meta property="og:type" content="website"><meta property="og:title" content="QorTime · Matches">
+<meta property="og:description" content="Published match pages generated from QorCap recordings and signed QorTime receipts.">
+<meta property="og:url" content="https://qortime.com/matches/"><meta property="og:image" content="https://qortime.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qortime.com/assets/og.png">
+<meta name="twitter:title" content="QorTime · Matches">
+<meta name="twitter:description" content="Published match pages generated from QorCap recordings and signed QorTime receipts.">
+<meta name="twitter:site" content="@QorTimeHQ">
+<link rel="icon" type="image/svg+xml" href="../qor-ui/brand/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../qor-ui/brand/favicon-32.png"><link rel="apple-touch-icon" href="../qor-ui/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../qor-ui/tokens.css"><link rel="stylesheet" href="../qor-ui/motion.css"><link rel="stylesheet" href="../qor-ui/nav.css"><link rel="stylesheet" href="../qor-ui/footer.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../qor-site.css">
+<link rel="stylesheet" href="../trio-observatory.css">
+<link rel="stylesheet" href="../wave4b-observatory.css">
+</head><body class="page trio-body trio-blueprint-bg">
+<div class="grain" aria-hidden="true"></div>
+<header class="qor-nav" data-qor-nav data-active="receipts"
+  data-receipts-href="../"
+  data-capture-href="../cap/"
+  data-watch-href="../watch/">
+  <nav class="qor-nav__inner" aria-label="Qor Trio">
+    <a class="qor-nav__brand" href="../">
+      <span class="qor-nav__mark">
+        <img src="../qor-ui/brand/logo-icon.svg" alt="" width="30" height="30">
+        <span class="qor-shimmer" aria-hidden="true"></span>
+      </span>
+      <span class="qor-nav__wordmark">QorTime<span class="qor-nav__wordmark-sub">Receipts</span></span>
+    </a>
+    <div class="qor-nav__track">
+      <a class="qor-nav__link" data-qor-link="receipts" href="../" aria-current="page">Receipts</a>
+      <a class="qor-nav__link" data-qor-link="capture" href="../cap/">Capture</a>
+      <a class="qor-nav__link" data-qor-link="watch" href="../watch/">Watch</a>
+      <span class="qor-nav__weave" aria-hidden="true">
+        <span class="qor-nav__strand qor-nav__strand--blue"></span>
+        <span class="qor-nav__strand qor-nav__strand--cyan"></span>
+        <span class="qor-nav__strand qor-nav__strand--white"></span>
+        <span class="qor-nav__knot"></span>
+      </span>
+    </div>
+    <div class="qor-nav__actions">
+      <a class="qor-nav__cta" href="../verify/">Verifier</a>
+      <button class="qor-nav__toggle" type="button" aria-expanded="false" aria-controls="qor-mobile-sheet" aria-label="Toggle family menu">
+        <span class="qor-nav__toggle-lanes" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="qor-nav__sheet" id="qor-mobile-sheet" hidden>
+    <div class="qor-nav__sheet-panel" role="dialog" aria-label="Qor Trio navigation">
+      <a class="qor-nav__sheet-link" data-qor-link="receipts" href="../" aria-current="page"><span>Receipts</span></a>
+      <a class="qor-nav__sheet-link" data-qor-link="capture" href="../cap/"><span>Capture</span></a>
+      <a class="qor-nav__sheet-link" data-qor-link="watch" href="../watch/"><span>Watch</span></a>
+      <a class="qor-nav__cta qor-nav__sheet-cta" href="../verify/">Verifier</a>
+    </div>
+  </div>
+</header>
+
+<main class="w4b-shell">
+<section class="w4b-hero">
+  <p class="kicker"><span class="dot"></span> match ledger · deterministic verifier telemetry</p>
+  <h1>Every match, <span class="accent">on the record.</span></h1>
+  <p class="lede">Each page is generated from a QorCap recording and its signed receipt: the score timeline and the checkpoint chain. Burst frames and highlight clips appear when that footage is published. The receipt status shown is the one the QorTime verifier computes with the receipt's referee key pinned, never the receipt's own claim. Pages are published only for matches that have a receipt.</p>
+</section>
+
+<section class="beam-card w4b-osc-panel qor-reveal" data-w4b-ledger aria-label="Ledger differential oscilloscope">
+  <div class="w4b-osc-head">
+    <div class="w4b-osc-title">
+      <span class="w4b-osc-kicker">Receipt Chain Oscilloscope</span>
+      <span class="w4b-osc-stats" data-w4b-ledger-stats>__N__ published ledger entries</span>
+    </div>
+    <div class="w4b-filter-bar" role="group" aria-label="Filter match ledger">
+      <button type="button" class="w4b-filter-btn" data-w4b-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="w4b-filter-btn" data-w4b-filter="verified" aria-pressed="false">Referee-VERIFIED</button>
+      <button type="button" class="w4b-filter-btn" data-w4b-filter="other" aria-pressed="false">Unverified &amp; FAIL</button>
+    </div>
+  </div>
+  <div class="w4b-svg-stage">
+    <svg viewBox="0 0 860 110" width="860" height="110" role="img" aria-label="Match ledger SHA-256 chain and pinned referee telemetry diagram">
+      <defs>
+        <linearGradient id="w4b-l-grad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0%" stop-color="#2ef2ff"/>
+          <stop offset="50%" stop-color="#f0f4ff"/>
+          <stop offset="100%" stop-color="#4f7cff"/>
+        </linearGradient>
+      </defs>
+      <rect x="8" y="8" width="210" height="94" rx="12" fill="rgba(11,18,40,0.86)" stroke="rgba(46,242,255,0.4)"/>
+      <text x="24" y="34" fill="#2ef2ff" font-size="11" font-family="ui-monospace,monospace" font-weight="700">01 · QORCAP CHAIN</text>
+      <text x="24" y="56" fill="#f0f4ff" font-size="13" font-family="ui-monospace,monospace">SHA-256 Checkpoints</text>
+      <text x="24" y="78" fill="#9ba8c7" font-size="11" font-family="ui-monospace,monospace">Video + HID Commitments</text>
+
+      <line x1="224" y1="42" x2="340" y2="42" stroke="url(#w4b-l-grad)" stroke-width="2" class="w4b-dash-flow"/>
+      <line x1="224" y1="68" x2="340" y2="68" stroke="#4f7cff" stroke-width="1.5" stroke-opacity="0.65" class="w4b-dash-flow--rev"/>
+
+      <rect x="346" y="14" width="234" height="82" rx="12" fill="rgba(14,21,40,0.94)" stroke="rgba(79,124,255,0.55)"/>
+      <text x="463" y="40" text-anchor="middle" fill="#f0f4ff" font-size="12" font-family="ui-monospace,monospace" font-weight="700">REFEREE KEY PIN CHECK</text>
+      <text x="463" y="62" text-anchor="middle" fill="#2ef2ff" font-size="11" font-family="ui-monospace,monospace" data-w4b-ledger-seam>ALL RECORDED LEDGER ENTRIES</text>
+      <text x="463" y="80" text-anchor="middle" fill="#8896b8" font-size="10.5" font-family="ui-monospace,monospace">Never self-reported status</text>
+
+      <line x1="586" y1="42" x2="646" y2="42" stroke="#2ef2ff" stroke-width="2" class="w4b-dash-flow"/>
+      <line x1="586" y1="68" x2="646" y2="68" stroke="#4f7cff" stroke-width="1.5" stroke-opacity="0.65" class="w4b-dash-flow--rev"/>
+
+      <rect x="652" y="8" width="200" height="94" rx="12" fill="rgba(11,18,40,0.86)" stroke="rgba(155,168,199,0.28)"/>
+      <text x="668" y="34" fill="#a9bdff" font-size="11" font-family="ui-monospace,monospace" font-weight="700">02 · BROWSER RE-CHECK</text>
+      <text x="668" y="56" fill="#f0f4ff" font-size="13" font-family="ui-monospace,monospace">/verify/ &amp; /check/</text>
+      <text x="668" y="78" fill="#9ba8c7" font-size="11" font-family="ui-monospace,monospace">Offline Ed25519 Verification</text>
+    </svg>
+  </div>
+</section>
+
+<p class="w4b-matches-count">__N__ published</p>
+<div class="grid w4b-matches-grid" data-w4b-ledger-grid>
 __CARDS__
 </div>
-<div class="note glass"><b>How to read these pages.</b> Gold marks a referee-verified result only. Aqua marks a scorebug read that is not a verified result, including a final confirmed from the recording when the receipt was not signed by the QorTime referee. A FAIL tag is red, the same as in the match viewer. Controller input and haptic signals are <b>advisory evidence, not proof</b>: they show activity in sync with the video, not who held the controller. SELF-SIGNED means the receipt was signed on the player's own PC. Raw controller logs are never published. __COMPARE__</div>
-</div></body></html>
+
+<div class="note glass beam-card w4b-ledger-note qor-reveal"><b>How to read these pages.</b> Gold marks a referee-verified result only. Aqua marks a scorebug read that is not a verified result, including a final confirmed from the recording when the receipt was not signed by the QorTime referee. A FAIL tag is red, the same as in the match viewer. Controller input and haptic signals are <b>advisory evidence, not proof</b>: they show activity in sync with the video, not who held the controller. SELF-SIGNED means the receipt was signed on the player's own PC. Raw controller logs are never published. __COMPARE__</div>
+
+<div class="beam-card w4b-hub-bridge qor-reveal" aria-label="QorHub Coupled Proof Bundle checker">
+  <div>
+    <div class="act-tag">Coupled Proof Bundles · qor.bundle.v1</div>
+    <h2 style="margin:0 0 8px">Inspect multi-artifact bundles in QorHub <span class="qor-mono">/check/</span></h2>
+    <p style="margin:0;color:var(--trio-muted)">Verify Track C match receipts alongside Track D QorTrio sidecars (<code>qortrio.sidecar.v1</code>), external Ed25519 timestamps, and <code>qorhub.keys.v1</code> key manifests offline in your browser — with exportable SVG scope cards.</p>
+    <div class="ctas" style="margin-top:16px">
+      <a class="btn mag" href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer"><span>Open QorHub /check/</span></a>
+      <a class="btn ghost mag" href="../verify/"><span>Open QorTime Verifier</span></a>
+    </div>
+  </div>
+  <div class="w4b-hub-bridge__svg">
+    <svg viewBox="0 0 280 120" width="280" height="120" role="img" aria-label="Coupled Proof Bundle alignment schematic">
+      <rect x="8" y="10" width="264" height="24" rx="6" fill="rgba(46,242,255,0.1)" stroke="rgba(46,242,255,0.45)"/>
+      <text x="18" y="26" fill="#2ef2ff" font-size="10.5" font-family="ui-monospace,monospace">qor.bundle.v1 · CLOCK ALIGN</text>
+      <rect x="8" y="46" width="126" height="26" rx="6" fill="rgba(79,124,255,0.14)" stroke="rgba(79,124,255,0.48)"/>
+      <text x="71" y="63" text-anchor="middle" fill="#f0f4ff" font-size="10" font-family="ui-monospace,monospace">qor.receipt</text>
+      <rect x="146" y="46" width="126" height="26" rx="6" fill="rgba(46,242,255,0.12)" stroke="rgba(46,242,255,0.48)"/>
+      <text x="209" y="63" text-anchor="middle" fill="#f0f4ff" font-size="10" font-family="ui-monospace,monospace">sidecar.v1</text>
+      <line x1="71" y1="74" x2="140" y2="90" stroke="#4f7cff" stroke-width="1.5" class="w4b-dash-flow"/>
+      <line x1="209" y1="74" x2="140" y2="90" stroke="#2ef2ff" stroke-width="1.5" class="w4b-dash-flow"/>
+      <rect x="52" y="88" width="176" height="24" rx="999" fill="rgba(14,21,40,0.95)" stroke="rgba(46,242,255,0.55)"/>
+      <text x="140" y="104" text-anchor="middle" fill="#2ef2ff" font-size="10" font-family="ui-monospace,monospace">SVG SCOPE CARD READY</text>
+    </svg>
+  </div>
+</div>
+</main>
+
+<footer class="qor-footer" data-qor-footer data-active="receipts"
+  data-receipts-href="../"
+  data-capture-href="../cap/"
+  data-watch-href="../watch/">
+  <div class="qor-footer__inner">
+    <div class="qor-footer__top">
+      <div class="qor-footer__brand-col">
+        <a class="qor-footer__brand" href="../">
+          <span class="qor-footer__mark"><img src="../qor-ui/brand/logo-icon.svg" alt="" width="26" height="26"></span>
+          <span>QorTime</span>
+        </a>
+        <p class="qor-footer__tagline">Fair-proof capture receipts, hash-only time anchors, and zero-upload browser verification. MIT.</p>
+      </div>
+      <nav class="qor-footer__nav" aria-label="Qor Trio footer">
+        <a class="qor-footer__link" data-qor-link="receipts" href="../" aria-current="page">Receipts</a>
+        <a class="qor-footer__link" data-qor-link="capture" href="../cap/">Capture</a>
+        <a class="qor-footer__link" data-qor-link="watch" href="../watch/">Watch</a>
+      </nav>
+    </div>
+    <nav class="qor-footer__site" aria-label="QorTime pages">
+      <a href="../">Home</a>
+      <a href="../verify/">Verify</a>
+      <a href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer">QorHub /check/</a>
+      <a href="./" aria-current="page">Matches</a>
+      <a href="../challenge/">Challenges</a>
+      <a href="../record-pack/">Record packs</a>
+      <a href="../how-it-works/">How it works</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../early-access/">Early access</a>
+      <a href="https://github.com/ConWan30/qortime">GitHub</a>
+      <a href="https://x.com/QorTimeHQ">@QorTimeHQ</a>
+    </nav>
+    <div class="qor-footer__bottom">
+      <p class="qor-footer__record-line"><span class="qor-footer__record-dot" aria-hidden="true"></span><span>Fair-proof record format across Capture, Receipts, and Watch</span></p>
+      <div class="qor-footer__legal">Not affiliated with EA, the NFL, Sony, or Activision.</div>
+    </div>
+  </div>
+</footer>
+<script type="module">
+  import "../qor-ui/nav.js";
+  import "../qor-ui/footer.js";
+  import { initReveal, initSectionTransitions } from "../qor-ui/motion.js";
+  import "../wave4b-observatory.js";
+  initReveal();
+  initSectionTransitions();
+  document.documentElement.classList.add("qor-motion");
+</script>
+</body></html>
