@@ -3,7 +3,7 @@
 <meta charset="utf-8"><script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("qor-motion"))h.classList.remove("js")},3000)</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Match record pack — QorTime</title>
 <meta name="description" content="A match record pack is a player's own match record in one link: the signed receipt, the referee's checks and key moments, for matches recorded with QorCap. Limits stated. No promise any publisher reviews it.">
-<meta name="theme-color" content="#04050a"><meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#040712"><meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="../qor-ui/brand/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../qor-ui/brand/favicon-32.png"><link rel="apple-touch-icon" href="../qor-ui/brand/apple-touch-icon.png">
 <link rel="canonical" href="https://qortime.com/record-pack/">
 <meta property="og:type" content="website">
@@ -19,8 +19,10 @@
 <link rel="stylesheet" href="../qor-ui/tokens.css"><link rel="stylesheet" href="../qor-ui/motion.css"><link rel="stylesheet" href="../qor-ui/nav.css"><link rel="stylesheet" href="../qor-ui/footer.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../qor-site.css">
+<link rel="stylesheet" href="../trio-observatory.css">
+<link rel="stylesheet" href="../wave4b-observatory.css">
 <link rel="stylesheet" href="record-pack.css">
-</head><body class="page">
+</head><body class="page trio-body trio-blueprint-bg">
 <div class="grain" aria-hidden="true"></div>
 <header class="qor-nav" data-qor-nav data-active="receipts"
   data-receipts-href="../"
@@ -83,23 +85,57 @@
 <section class="page-body">
  <p class="num" id="manifest">01 / what is in a pack</p>
  <h2 class="rp-h2">Four parts, one record.</h2>
+ <div class="beam-card w4b-dissector qor-reveal" data-w4b-dissector aria-label="Interactive coaxial pack dissector">
+  <div class="w4b-svg-stage">
+   <svg viewBox="0 0 420 264" width="420" height="264" role="img" aria-label="Four-stratum coaxial anatomy of a match record pack">
+    <g class="w4b-svg-stratum is-active" data-w4b-svg-stratum="0" tabindex="0" role="button" aria-label="Inspect layer 01 The receipts">
+     <polygon points="40,54 220,16 390,54 220,92" fill="rgba(46,242,255,0.16)" stroke="#2ef2ff" stroke-width="1.6"/>
+     <text x="216" y="58" text-anchor="middle" fill="#f0f4ff" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">01 · THE RECEIPTS · TODAY</text>
+    </g>
+    <g class="w4b-svg-stratum" data-w4b-svg-stratum="1" tabindex="0" role="button" aria-label="Inspect layer 02 Key moments">
+     <polygon points="40,108 220,70 390,108 220,146" fill="rgba(79,124,255,0.18)" stroke="#4f7cff" stroke-width="1.6"/>
+     <text x="216" y="112" text-anchor="middle" fill="#f0f4ff" font-size="11.5" font-family="ui-monospace,monospace" font-weight="700">02 · KEY MOMENTS · TODAY</text>
+    </g>
+    <g class="w4b-svg-stratum" data-w4b-svg-stratum="2" tabindex="0" role="button" aria-label="Inspect layer 03 Input-to-screen timeline">
+     <polygon points="40,162 220,124 390,162 220,200" fill="rgba(11,18,40,0.85)" stroke="#8896b8" stroke-dasharray="5 5" stroke-width="1.4"/>
+     <text x="216" y="166" text-anchor="middle" fill="#9ba8c7" font-size="11" font-family="ui-monospace,monospace">03 · INPUT TIMELINE · COMING LATER</text>
+    </g>
+    <g class="w4b-svg-stratum" data-w4b-svg-stratum="3" tabindex="0" role="button" aria-label="Inspect layer 04 Setup snapshot">
+     <polygon points="40,216 220,178 390,216 220,254" fill="rgba(11,18,40,0.85)" stroke="#8896b8" stroke-dasharray="5 5" stroke-width="1.4"/>
+     <text x="216" y="220" text-anchor="middle" fill="#9ba8c7" font-size="11" font-family="ui-monospace,monospace">04 · SETUP SNAPSHOT · COMING LATER</text>
+    </g>
+   </svg>
+  </div>
+  <div>
+   <div class="w4b-dissector-layers" role="tablist" aria-label="Pack strata">
+    <button type="button" class="w4b-stratum-btn" role="tab" data-w4b-stratum="0" aria-selected="true"><span>01 · The receipts</span><span class="w4b-stratum-badge">today</span></button>
+    <button type="button" class="w4b-stratum-btn" role="tab" data-w4b-stratum="1" aria-selected="false"><span>02 · Key moments</span><span class="w4b-stratum-badge">today</span></button>
+    <button type="button" class="w4b-stratum-btn" role="tab" data-w4b-stratum="2" data-later="true" aria-selected="false"><span>03 · Input-to-screen timeline</span><span class="w4b-stratum-badge">coming later</span></button>
+    <button type="button" class="w4b-stratum-btn" role="tab" data-w4b-stratum="3" data-later="true" aria-selected="false"><span>04 · Setup snapshot</span><span class="w4b-stratum-badge">coming later</span></button>
+   </div>
+   <div class="w4b-dissector-detail" aria-live="polite">
+    <strong data-w4b-dissector-title>01 · Receipts &amp; Checkpoints · Available Today</strong>
+    <span data-w4b-dissector-body>The signed match receipt, all 7 deterministic referee checks, and the transparency log entry. Anyone can re-verify offline in /verify/.</span>
+   </div>
+  </div>
+ </div>
  <div class="rp-manifest">
-  <article class="card glass qor-reveal">
+  <article class="card glass beam-card qor-reveal">
    <span class="tag">01 · today</span>
    <h3>The receipts</h3>
    <p>The signed match receipt, the referee's status and checks, and the public log entry. Anyone can re-run it in the browser verifier.</p>
   </article>
-  <article class="card glass qor-reveal">
+  <article class="card glass beam-card qor-reveal">
    <span class="tag">02 · today</span>
    <h3>Key moments</h3>
    <p>QorCap's live score locks, each a checkpoint in the receipt, tied to its time in the recording and to the hashed video segments around it.</p>
   </article>
-  <article class="card glass qor-reveal rp-later">
+  <article class="card glass beam-card qor-reveal rp-later">
    <span class="tag">03 · coming later</span>
    <h3>Input-to-screen timeline</h3>
    <p>Controller reports are committed in the same checkpoint chain as the video. Today a pack shows only the summary: how many reports, and that the checkpoints commit them. A per-moment input-to-screen timeline is not in packs yet. Raw controller logs are never published.</p>
   </article>
-  <article class="card glass qor-reveal rp-later">
+  <article class="card glass beam-card qor-reveal rp-later">
    <span class="tag">04 · coming later</span>
    <h3>Setup snapshot</h3>
    <p>A declared record of the capture chain on the capture PC, reviewed by you before it is sealed. Not in packs yet. It records what you declare; it is not a check that the setup is clean.</p>
@@ -109,7 +145,7 @@
 
  <p class="num" id="sample">02 / example pack · a real public match</p>
  <h2 class="rp-h2">Match 220105, as a pack.</h2>
- <div class="card glass rp-sample qor-reveal">
+ <div class="card glass beam-card rp-sample qor-reveal">
   <div class="rp-sample-head">
    <div>
     <span class="tag rp-verified">VERIFIED · QorTime referee</span>
@@ -142,6 +178,7 @@
    <li><span class="mono t">11:19</span><b>7 – 20</b><span>Q3 · home TD · live lock only; the match page's play-by-play missed this read</span></li>
    <li><span class="mono t">11:29</span><b>7 – 21</b><span>Q3 · extra point</span></li>
   </ol>
+  <p class="w4b-rail-inspector" data-w4b-rail-out aria-live="polite">Click or focus any score lock above to inspect its receipt checkpoint moment.</p>
 
   <div class="rp-advisory">
    <p class="mono rp-adv-lbl">Disclosed · advisory flag <code>alignment_not_above_chance</code></p>
@@ -153,7 +190,7 @@
  <p class="num" id="limits">03 / honest limits</p>
  <h2 class="rp-h2">What a pack shows, and what it can't.</h2>
  <div class="rp-two">
-  <article class="card glass qor-reveal">
+  <article class="card glass beam-card qor-reveal">
    <h3>It shows</h3>
    <ul class="ticks">
     <li>The referee's status and checks for a match recorded with QorCap, including the timed challenges and how the controller log was committed.</li>
@@ -161,7 +198,7 @@
     <li>Every check, flag and limit, next to the result.</li>
    </ul>
   </article>
-  <article class="card glass qor-reveal">
+  <article class="card glass beam-card qor-reveal">
    <h3>It can't</h3>
    <ul class="ticks">
     <li>See inside a console or a separate gaming PC.</li>
@@ -174,7 +211,7 @@
 
  <p class="num" id="bans">04 / publisher rules</p>
  <h2 class="rp-h2">No promise of an unban.</h2>
- <div class="card glass qor-reveal rp-bans">
+ <div class="card glass beam-card qor-reveal rp-bans">
   <p>We don't promise that any publisher will review a pack, or that any ban will be reversed. Publishers make their own decisions, and QorTime is not affiliated with any of them.</p>
   <p>Read the publisher's own rules before you file. <a href="https://support.activision.com/ban-appeal" rel="noopener noreferrer">Activision's Appeal a Ban page</a> says permanent bans are overturned only if the infraction was due to the account being hacked, temporary bans and limited matchmaking can't be appealed, and hardware bans aren't eligible for appeal.</p>
   <p>The same page says the account holder is responsible no matter who was playing, and that Activision won't respond to appeals sent through other channels. Our note, not Activision's: a pack is not part of that process, and as far as we know Activision has not reviewed or accepted QorTime packs.</p>
@@ -183,14 +220,15 @@
  <p class="num" id="where">05 / where it helps</p>
  <h2 class="rp-h2">For people who will look.</h2>
  <div class="rp-manifest">
-  <article class="card glass qor-reveal"><h3>League admins</h3><p>Score and screenshot disputes in community leagues and scrims, for matches that reached a final.</p></article>
-  <article class="card glass qor-reveal"><h3>Creators</h3><p>One link to check a clip's score moment against the signed receipt and its source segment hashes. Shared clips are re-encoded, so the check is on the receipt and segment hashes, not the clip file.</p></article>
-  <article class="card glass qor-reveal"><h3>Your community</h3><p>Show the record and its limits, bad games included.</p></article>
-  <article class="card glass qor-reveal"><h3>Support tickets</h3><p>Extra context you can attach. Whether anyone opens it is up to the publisher.</p></article>
+  <article class="card glass beam-card qor-reveal"><h3>League admins</h3><p>Score and screenshot disputes in community leagues and scrims, for matches that reached a final.</p></article>
+  <article class="card glass beam-card qor-reveal"><h3>Creators</h3><p>One link to check a clip's score moment against the signed receipt and its source segment hashes. Shared clips are re-encoded, so the check is on the receipt and segment hashes, not the clip file.</p></article>
+  <article class="card glass beam-card qor-reveal"><h3>Your community</h3><p>Show the record and its limits, bad games included.</p></article>
+  <article class="card glass beam-card qor-reveal"><h3>Support tickets</h3><p>Extra context you can attach. Whether anyone opens it is up to the publisher.</p></article>
  </div>
  <div class="ctas rp-end">
   <a class="btn mag" href="../cap/"><span>Record with QorCap</span></a>
   <a class="btn ghost mag" href="../verify/"><span>Open the verifier</span></a>
+  <a class="btn ghost mag" href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer"><span>Inspect bundles in QorHub /check/</span></a>
  </div>
 </section>
 </main>
@@ -213,7 +251,7 @@
         <a class="qor-footer__link" data-qor-link="watch" href="../watch/">Watch</a>
       </nav>
     </div>
-    <nav class="qor-footer__site" aria-label="QorTime pages"><a href="../">Home</a><a href="../verify/">Verify</a><a href="../#tamper-lab">Tamper lab</a><a href="../matches/">Matches</a><a href="./" aria-current="page">Match record pack</a><a href="../cap/">Capture</a><a href="../watch/">Watch</a><a href="../challenge/">Challenges</a><a href="../how-it-works/">How it works</a><a href="../pricing/">Pricing</a><a href="../early-access/">Early access</a><a href="https://github.com/ConWan30/qorcap/releases/latest">QorCap</a><a href="https://github.com/ConWan30/qortime">GitHub</a><a href="https://x.com/QorTimeHQ">@QorTimeHQ</a></nav>
+    <nav class="qor-footer__site" aria-label="QorTime pages"><a href="../">Home</a><a href="../verify/">Verify</a><a href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer">QorHub /check/</a><a href="../#tamper-lab">Tamper lab</a><a href="../matches/">Matches</a><a href="./" aria-current="page">Match record pack</a><a href="../cap/">Capture</a><a href="../watch/">Watch</a><a href="../challenge/">Challenges</a><a href="../how-it-works/">How it works</a><a href="../pricing/">Pricing</a><a href="../early-access/">Early access</a><a href="https://github.com/ConWan30/qorcap/releases/latest">QorCap</a><a href="https://github.com/ConWan30/qortime">GitHub</a><a href="https://x.com/QorTimeHQ">@QorTimeHQ</a></nav>
     <div class="qor-footer__bottom">
       <p class="qor-footer__record-line"><span class="qor-footer__record-dot" aria-hidden="true"></span><span>Fair-proof record format across Capture, Receipts, and Watch</span></p>
       <div class="qor-footer__legal">Not affiliated with EA, the NFL, Activision or Sony. Madden NFL is a trademark of its owner.</div>
@@ -224,6 +262,7 @@
   import "../qor-ui/nav.js";
   import "../qor-ui/footer.js";
   import { initReveal, initSectionTransitions } from "../qor-ui/motion.js";
+  import "../wave4b-observatory.js";
   initReveal();
   initSectionTransitions();
   document.documentElement.classList.add("qor-motion");

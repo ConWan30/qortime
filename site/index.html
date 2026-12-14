@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="qor-site.css">
 <link rel="stylesheet" href="trio-observatory.css">
+<link rel="stylesheet" href="wave4b-observatory.css">
 </head><body class="trio-body trio-blueprint-bg">
 <div class="grain" aria-hidden="true"></div>
 <header class="qor-nav" data-qor-nav data-active="receipts"
@@ -284,6 +285,31 @@
       <div class="ctas"><a class="btn ghost mag" href="watch/#quickstart"><span>Open 60s Quickstart</span></a></div>
     </div>
   </div>
+  <div class="beam-card w4b-hub-bridge" aria-label="QorHub Differential Alignment Observatory">
+    <div>
+      <div class="act-tag">Path C · Coupled Proof Bundles (qor.bundle.v1)</div>
+      <h3 style="margin:0 0 8px">Inspect Multi-Artifact Alignment in QorHub <span class="qor-mono">/check/</span></h3>
+      <p style="margin:0;color:var(--trio-muted)">Load Track C match receipts alongside Track D QorTrio sidecars (<code>qortrio.sidecar.v1</code>), external Ed25519 timestamps, and <code>qorhub.keys.v1</code> key manifests offline in your browser, then export broadcast SVG scope cards.</p>
+      <div class="ctas" style="margin-top:16px">
+        <a class="btn mag" href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer"><span>Open QorHub /check/</span></a>
+        <a class="btn ghost mag" href="matches/"><span>Browse Match Ledger</span></a>
+      </div>
+    </div>
+    <div class="w4b-hub-bridge__svg">
+      <svg viewBox="0 0 280 120" width="280" height="120" role="img" aria-label="QorHub Differential Alignment diagram connecting qor.receipt and qortrio.sidecar.v1">
+        <rect x="8" y="10" width="264" height="24" rx="6" fill="rgba(46,242,255,0.1)" stroke="rgba(46,242,255,0.45)"/>
+        <text x="18" y="26" fill="#2ef2ff" font-size="10.5" font-family="ui-monospace,monospace">qor.bundle.v1 · CLOCK ALIGN</text>
+        <rect x="8" y="46" width="126" height="26" rx="6" fill="rgba(79,124,255,0.14)" stroke="rgba(79,124,255,0.48)"/>
+        <text x="71" y="63" text-anchor="middle" fill="#f0f4ff" font-size="10" font-family="ui-monospace,monospace">qor.receipt</text>
+        <rect x="146" y="46" width="126" height="26" rx="6" fill="rgba(46,242,255,0.12)" stroke="rgba(46,242,255,0.48)"/>
+        <text x="209" y="63" text-anchor="middle" fill="#f0f4ff" font-size="10" font-family="ui-monospace,monospace">sidecar.v1</text>
+        <line x1="71" y1="74" x2="140" y2="90" stroke="#4f7cff" stroke-width="1.5" class="w4b-dash-flow"/>
+        <line x1="209" y1="74" x2="140" y2="90" stroke="#2ef2ff" stroke-width="1.5" class="w4b-dash-flow"/>
+        <rect x="52" y="88" width="176" height="24" rx="999" fill="rgba(14,21,40,0.95)" stroke="rgba(46,242,255,0.55)"/>
+        <text x="140" y="104" text-anchor="middle" fill="#2ef2ff" font-size="10" font-family="ui-monospace,monospace">SVG SCOPE CARD READY</text>
+      </svg>
+    </div>
+  </div>
 </section>
 
 <section class="hero-subgrid" id="limits" style="padding-bottom:64px">
@@ -324,6 +350,7 @@
     </div>
     <nav class="qor-footer__site" aria-label="QorTime pages">
       <a href="verify/">Verify</a>
+      <a href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer">QorHub /check/</a>
       <a href="cap/">Capture</a>
       <a href="watch/">Watch</a>
       <a href="how-it-works/">How it works</a>

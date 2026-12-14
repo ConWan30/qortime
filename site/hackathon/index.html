@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-qor-site="receipts"><head>
+<meta charset="utf-8"><script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("qor-motion"))h.classList.remove("js")},3000)</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hackathon entry — QorTime AI · QorTime</title>
 <meta name="description" content="QorTime's entry to the Meta Global AI Developer Hackathon (Cerebral Valley), Indie Developer track: Meta models explain and stress-test the referee's result. They never decide it.">
-<meta name="theme-color" content="#04050a"><meta name="color-scheme" content="dark">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#040712"><meta name="color-scheme" content="dark">
+<link rel="icon" type="image/svg+xml" href="../qor-ui/brand/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../qor-ui/brand/favicon-32.png"><link rel="apple-touch-icon" href="../qor-ui/brand/apple-touch-icon.png">
 <link rel="canonical" href="https://qortime.com/hackathon/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QorTime AI · hackathon entry">
@@ -16,9 +16,11 @@
 <meta name="twitter:description" content="AI explains, it never decides. Advisory signals can only lower a result, at most to PARTIAL.">
 <meta name="twitter:site" content="@QorTimeHQ">
 <meta name="twitter:image" content="https://qortime.com/assets/og.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../qor-ui/tokens.css"><link rel="stylesheet" href="../qor-ui/motion.css"><link rel="stylesheet" href="../qor-ui/nav.css"><link rel="stylesheet" href="../qor-ui/footer.css">
 <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../qor-site.css">
+<link rel="stylesheet" href="../trio-observatory.css">
+<link rel="stylesheet" href="../wave4b-observatory.css">
 <style>
 .hk-demo{display:grid;place-items:center;aspect-ratio:16/9;max-width:880px;margin:28px 0;padding:24px;text-align:center;border-style:dashed}
 .hk-demo b{font:900 clamp(26px,3.4vw,40px)/1 var(--disp);text-transform:uppercase;letter-spacing:.04em}
@@ -29,14 +31,51 @@
 .hk-list{margin:12px 0 0 20px;display:grid;gap:8px;color:#b9c1d6}
 .hk-list b{color:var(--ink)}
 .hk-panel{padding:32px 28px;margin:14px 0}
-.hk-panel h2{font:900 clamp(28px,3vw,40px)/.95 var(--disp);text-transform:uppercase;margin-bottom:10px}
+.hk-panel h2{font:800 clamp(24px,3vw,36px)/1.05 var(--qor-font-sans);margin-bottom:10px}
 .hk-panel p{color:#b9c1d6;max-width:72ch}
 .hk-panel p+p{margin-top:10px}
 </style>
-</head><body class="page">
+</head><body class="page trio-body trio-blueprint-bg">
 <div class="grain" aria-hidden="true"></div>
-<header class="nav glass"><a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="30" height="30"><b>Qor<span>Time</span></b></a>
-<nav><a href="../matches/" class="keep">Matches</a><a href="../challenge/" class="keep">Challenges</a><a href="../how-it-works/" class="keep">How it works</a><a href="../pricing/" class="keep">Pricing</a><a href="../early-access/" class="keep">Early access</a><a href="../verify/" class="btn sm mag">Verifier</a></nav></header>
+<header class="qor-nav" data-qor-nav data-active="receipts"
+  data-receipts-href="../"
+  data-capture-href="../cap/"
+  data-watch-href="../watch/">
+  <nav class="qor-nav__inner" aria-label="Qor Trio">
+    <a class="qor-nav__brand" href="../">
+      <span class="qor-nav__mark">
+        <img src="../qor-ui/brand/logo-icon.svg" alt="" width="30" height="30">
+        <span class="qor-shimmer" aria-hidden="true"></span>
+      </span>
+      <span class="qor-nav__wordmark">QorTime<span class="qor-nav__wordmark-sub">Receipts</span></span>
+    </a>
+    <div class="qor-nav__track">
+      <a class="qor-nav__link" data-qor-link="receipts" href="../" aria-current="page">Receipts</a>
+      <a class="qor-nav__link" data-qor-link="capture" href="../cap/">Capture</a>
+      <a class="qor-nav__link" data-qor-link="watch" href="../watch/">Watch</a>
+      <span class="qor-nav__weave" aria-hidden="true">
+        <span class="qor-nav__strand qor-nav__strand--blue"></span>
+        <span class="qor-nav__strand qor-nav__strand--cyan"></span>
+        <span class="qor-nav__strand qor-nav__strand--white"></span>
+        <span class="qor-nav__knot"></span>
+      </span>
+    </div>
+    <div class="qor-nav__actions">
+      <a class="qor-nav__cta" href="../verify/">Verifier</a>
+      <button class="qor-nav__toggle" type="button" aria-expanded="false" aria-controls="qor-mobile-sheet" aria-label="Toggle family menu">
+        <span class="qor-nav__toggle-lanes" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="qor-nav__sheet" id="qor-mobile-sheet" hidden>
+    <div class="qor-nav__sheet-panel" role="dialog" aria-label="Qor Trio navigation">
+      <a class="qor-nav__sheet-link" data-qor-link="receipts" href="../" aria-current="page"><span>Receipts</span></a>
+      <a class="qor-nav__sheet-link" data-qor-link="capture" href="../cap/"><span>Capture</span></a>
+      <a class="qor-nav__sheet-link" data-qor-link="watch" href="../watch/"><span>Watch</span></a>
+      <a class="qor-nav__cta qor-nav__sheet-cta" href="../verify/">Verifier</a>
+    </div>
+  </div>
+</header>
 <main>
 <section class="page-hero">
  <p class="kicker"><span class="dot"></span> hackathon entry · Meta Global AI Developer Hackathon (Cerebral Valley) · Indie Developer track</p>
@@ -53,27 +92,64 @@
 </section>
 <section class="page-body">
  <!-- DEMO_VIDEO -->
- <div class="glass hk-demo hk-demo-live" id="demo">
+ <div class="glass beam-card hk-demo hk-demo-live qor-reveal" id="demo">
   <iframe src="https://www.youtube-nocookie.com/embed/vlGJ1LXxumE" title="QorTime AI demo video (2:59)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
  </div>
  <p class="tag hk-demo-link">Demo video (2:59): <a href="https://youtu.be/vlGJ1LXxumE">https://youtu.be/vlGJ1LXxumE</a></p>
  <!-- /DEMO_VIDEO -->
  <!-- JUDGES_CUT -->
  <h2>Judges cut (2:53)</h2>
- <div class="glass hk-demo hk-demo-live" id="judges-cut">
+ <div class="glass beam-card hk-demo hk-demo-live qor-reveal" id="judges-cut">
   <iframe src="https://www.youtube-nocookie.com/embed/INGaC9IYsNM" title="QorTime: A Referee for Console Games (Meta Hackathon, Judges Cut) (2:53)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
  </div>
  <p class="tag hk-demo-link">A motion-graphics walkthrough of how the referee, the receipts and the Meta models fit together. Scenes marked DRAMATIZATION are illustrations. <a href="https://youtu.be/INGaC9IYsNM">https://youtu.be/INGaC9IYsNM</a></p>
  <!-- /JUDGES_CUT -->
 
- <div class="glass hk-panel" id="rule">
+ <div class="glass beam-card hk-panel qor-reveal" id="rule">
   <h2>The rule: AI explains, it never decides</h2>
   <p>The verdict comes only from QorTime's pre-existing deterministic verifier, which checks a signed, hash-chained receipt and returns VERIFIED, PARTIAL, SELF-SIGNED or FAIL. Meta models explain that result and stress-test the verifier. Their output lives in separate signed sidecar files next to the receipt.</p>
   <p>Advisory signals can only lower a result, and only as far as PARTIAL: VERIFIED can become PARTIAL, nothing else. They never raise a status and never fail a match. Deleting or tampering with the AI files never changes the verdict.</p>
+
+  <div class="w4b-firewall" data-w4b-firewall aria-label="Interactive deterministic versus advisory verdict firewall">
+   <div class="w4b-firewall-bar">
+    <span class="w4b-osc-kicker">Interactive Verdict Guardrail Simulator</span>
+    <div class="w4b-filter-bar" role="group" aria-label="Advisory firewall scenarios">
+     <button type="button" class="w4b-tab-btn" data-w4b-fw="agree" aria-pressed="true">Advisory Agrees</button>
+     <button type="button" class="w4b-tab-btn" data-w4b-fw="disagree" aria-pressed="false">Disagrees -> PARTIAL</button>
+     <button type="button" class="w4b-tab-btn" data-w4b-fw="tamper" aria-pressed="false">Sidecar Tampered</button>
+    </div>
+   </div>
+   <div class="w4b-svg-stage">
+    <svg viewBox="0 0 820 116" width="820" height="116" role="img" aria-label="Deterministic verifier isolated from AI advisory sidecar by a lower-only guardrail">
+     <rect x="8" y="14" width="236" height="88" rx="10" fill="rgba(11,18,40,0.9)" stroke="#2ef2ff" stroke-width="1.5"/>
+     <text x="22" y="38" fill="#2ef2ff" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700">DETERMINISTIC LANE</text>
+     <text x="22" y="59" fill="#f0f4ff" font-size="12.5" font-family="ui-monospace,monospace">Receipt + Ed25519 + Chain</text>
+     <text x="22" y="81" fill="#9ba8c7" font-size="10.5" font-family="ui-monospace,monospace">Authority: VERIFIED / FAIL</text>
+
+     <line x1="250" y1="58" x2="322" y2="58" stroke="#2ef2ff" stroke-width="2" class="w4b-dash-flow"/>
+
+     <rect x="328" y="18" width="164" height="80" rx="10" fill="rgba(14,21,40,0.96)" stroke="#f0f4ff" stroke-opacity="0.35"/>
+     <text x="410" y="42" text-anchor="middle" fill="#f0f4ff" font-size="11" font-family="ui-monospace,monospace" font-weight="700">LOWER-ONLY WALL</text>
+     <text x="410" y="62" text-anchor="middle" fill="#2ef2ff" font-size="10.5" font-family="ui-monospace,monospace">max cap = PARTIAL</text>
+     <text x="410" y="80" text-anchor="middle" fill="#8896b8" font-size="10" font-family="ui-monospace,monospace">Never raises · never fails</text>
+
+     <line x1="498" y1="58" x2="570" y2="58" stroke="#2ef2ff" stroke-width="2" class="w4b-dash-flow--rev" data-w4b-fw-cap-line/>
+
+     <rect x="576" y="14" width="236" height="88" rx="10" fill="rgba(11,18,40,0.9)" stroke="#4f7cff" stroke-width="1.5"/>
+     <text x="590" y="38" fill="#a9bdff" font-size="10.5" font-family="ui-monospace,monospace" font-weight="700">AI ADVISORY SIDECARS</text>
+     <text x="590" y="59" fill="#f0f4ff" font-size="12.5" font-family="ui-monospace,monospace">Muse Spark + SAM 3.1</text>
+     <text x="590" y="81" fill="#9ba8c7" font-size="10.5" font-family="ui-monospace,monospace">Separate advisory key only</text>
+    </svg>
+   </div>
+   <div class="w4b-fw-out">
+    <span data-w4b-fw-status aria-live="polite">Deterministic verifier = VERIFIED. Advisory sidecars agree -> advisory leaves verdict unchanged.</span>
+    <span class="w4b-fw-badge" data-w4b-fw-badge data-state="pass">VERDICT: VERIFIED</span>
+   </div>
+  </div>
  </div>
 
  <ol class="steps" id="built">
-  <li class="step glass">
+  <li class="step glass beam-card qor-reveal">
    <span class="n">01</span>
    <div>
     <h2>Explain · Muse Spark</h2>
@@ -81,21 +157,21 @@
     <p>Muse Spark is also a second, independent reader of every locked score. Agreement changes nothing. A disagreement can lower VERIFIED to PARTIAL. Unsure means unchecked, with no penalty.</p>
    </div>
   </li>
-  <li class="step glass">
+  <li class="step glass beam-card qor-reveal">
    <span class="n">02</span>
    <div>
     <h2>See · SAM 3.1 Evidence Lens</h2>
     <p>“What the referee saw”: SAM 3.1 video-tracks the scorebug starting from the referee's own scorebug-reading region, on the public highlight clips of match 170123, with cited Muse Spark captions. It is a visualization, not a referee input.</p>
    </div>
   </li>
-  <li class="step glass">
+  <li class="step glass beam-card qor-reveal">
    <span class="n">03</span>
    <div>
     <h2>Challenge Echo · SAM 3.1</h2>
     <p>During a pause challenge, each logged D-pad press should show up as a move of the pause-menu highlight on screen. SAM 3.1 tracks that highlight and deterministic code does the matching. It is information only; a mismatch can at most lower VERIFIED to PARTIAL.</p>
    </div>
   </li>
-  <li class="step glass">
+  <li class="step glass beam-card qor-reveal">
    <span class="n">04</span>
    <div>
     <h2>Stick Echo · SAM 3.1</h2>
@@ -103,7 +179,7 @@
     <p class="fine">Not player measurement: here SAM 3.1 outputs no skill, speed, route or play-quality numbers. It only checks that the on-screen movement follows the controller's stick input in time.</p>
    </div>
   </li>
-  <li class="step glass">
+  <li class="step glass beam-card qor-reveal">
    <span class="n">05</span>
    <div>
     <h2>Red-Team the Referee · Muse Wonder</h2>
@@ -111,7 +187,7 @@
     <p class="fine">As an insider holding the test signing keys, 12 of 25 were accepted, labelled “needs key protection”. That includes 5 inner-check gaps in the pre-existing verifier, reported and left unchanged.</p>
    </div>
   </li>
-  <li class="step glass">
+  <li class="step glass beam-card qor-reveal">
    <span class="n">06</span>
    <div>
     <h2>Also this week</h2>
@@ -148,12 +224,56 @@
  </ol>
  <p class="fine">Check any receipt yourself in the <a href="../verify/">verifier</a>. It runs in your browser. Both matches show VERIFIED with the referee key pinned. Without the pin the verifier shows PARTIAL (<code>referee_key_not_pinned</code>), which is expected. The referee's public log has 6 entries (seq 0–5). Seq 1 (170123) and seq 4 (220105) are these two VERIFIED matches. Seq 0 is an earlier PARTIAL submission of 170123, before the pre-event motion rule fix. Seq 2, 3 and 5 are two other matches that came back PARTIAL. None of those four has a match page. The <a href="https://github.com/ConWan30/qortime-ai/blob/main/PROVENANCE.md#referee-log-entries-without-a-match-page">qortime-ai PROVENANCE</a> lists them.</p>
 
- <div class="glass hk-panel" id="limits" style="margin-bottom:48px">
+ <div class="glass beam-card hk-panel qor-reveal" id="limits" style="margin-bottom:48px">
   <h2>Limits, stated plainly</h2>
   <p>Two referee-verified matches is a small sample (n = 2), not a measured accuracy. Both are Madden on PS5, one player's own matches, with one side recorded. The referee spot-checks video segments rather than re-hashing all of them. QorTime does not prove who held the controller and does not catch collusion. The full match recordings are not published; they stay on the player's PC.</p>
   <p>Not affiliated with Meta, Cerebral Valley, EA, the NFL or Sony. Madden NFL is a trademark of its owner.</p>
  </div>
 </section>
 </main>
-<footer class="wrap foot"><span>QorTime · early prototype · qortime-ai (this entry) is PolyForm Noncommercial 1.0.0 · site and receipt code (ConWan30/qortime) MIT</span><span class="foot-links"><a href="../verify/">Verify</a><a href="../matches/">Matches</a><a href="../challenge/">Challenges</a><a href="../pricing/">Pricing</a><a href="../early-access/">Early access</a><a href="https://github.com/ConWan30/qortime">GitHub</a><a href="https://x.com/QorTimeHQ">@QorTimeHQ</a></span><span>Not affiliated with EA, the NFL or Sony.</span></footer>
+<footer class="qor-footer" data-qor-footer data-active="receipts"
+  data-receipts-href="../"
+  data-capture-href="../cap/"
+  data-watch-href="../watch/">
+  <div class="qor-footer__inner">
+    <div class="qor-footer__top">
+      <div class="qor-footer__brand-col">
+        <a class="qor-footer__brand" href="../">
+          <span class="qor-footer__mark"><img src="../qor-ui/brand/logo-icon.svg" alt="" width="26" height="26"></span>
+          <span>QorTime</span>
+        </a>
+        <p class="qor-footer__tagline">Early prototype · qortime-ai is PolyForm Noncommercial 1.0.0 · site and receipt code (ConWan30/qortime) MIT.</p>
+      </div>
+      <nav class="qor-footer__nav" aria-label="Qor Trio footer">
+        <a class="qor-footer__link" data-qor-link="receipts" href="../" aria-current="page">Receipts</a>
+        <a class="qor-footer__link" data-qor-link="capture" href="../cap/">Capture</a>
+        <a class="qor-footer__link" data-qor-link="watch" href="../watch/">Watch</a>
+      </nav>
+    </div>
+    <nav class="qor-footer__site" aria-label="QorTime pages">
+      <a href="../">Home</a>
+      <a href="../verify/">Verify</a>
+      <a href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer">QorHub /check/</a>
+      <a href="../matches/">Matches</a>
+      <a href="../challenge/">Challenges</a>
+      <a href="../pricing/">Pricing</a>
+      <a href="../early-access/">Early access</a>
+      <a href="https://github.com/ConWan30/qortime">GitHub</a>
+      <a href="https://x.com/QorTimeHQ">@QorTimeHQ</a>
+    </nav>
+    <div class="qor-footer__bottom">
+      <p class="qor-footer__record-line"><span class="qor-footer__record-dot" aria-hidden="true"></span><span>Fair-proof record format across Capture, Receipts, and Watch</span></p>
+      <div class="qor-footer__legal">Not affiliated with EA, the NFL or Sony.</div>
+    </div>
+  </div>
+</footer>
+<script type="module">
+  import "../qor-ui/nav.js";
+  import "../qor-ui/footer.js";
+  import { initReveal, initSectionTransitions } from "../qor-ui/motion.js";
+  import "../wave4b-observatory.js";
+  initReveal();
+  initSectionTransitions();
+  document.documentElement.classList.add("qor-motion");
+</script>
 </body></html>
