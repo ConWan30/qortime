@@ -197,6 +197,53 @@ main {
 }
 
 /* Trio Interactive Switchboard */
+.hero-copy .receipt-link {
+  margin: 14px 0 22px;
+}
+
+.receipt-link a {
+  display: inline-block;
+}
+
+@media (max-width: 760px) {
+  .hero .hero-gl {
+    opacity: 0.22;
+  }
+  .hero-copy .ctas .btn {
+    flex: 1 1 135px;
+    padding-inline: 10px;
+  }
+  .hero-copy .receipt-link {
+    font-size: 15px;
+  }
+  .hero-copy .lede {
+    margin-bottom: 20px;
+  }
+}
+
+.match-preview {
+  display: grid;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.match-preview h2 {
+  margin: 0;
+  font: 600 1rem/1.4 var(--qor-font-sans, sans-serif);
+}
+
+.match-preview .match-score {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.match-preview a {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .trio-switchboard {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -255,8 +302,12 @@ main {
   word-break: break-all;
 }
 
-/* Tamper-Wave & Hash-Stamp Lab */
-.tamper-lab {
+/* Example simulation */
+#simulation-lab {
+  scroll-margin-top: calc(var(--qor-nav-h) + 16px);
+}
+
+.simulation-lab {
   padding: 26px;
 }
 
@@ -632,7 +683,7 @@ main {
   .hero-subgrid {
     padding: 20px 16px 12px;
   }
-  .tamper-lab {
+  .simulation-lab {
     padding: 18px 16px;
   }
 }
