@@ -23,22 +23,19 @@
 <link rel="stylesheet" href="wave4b-observatory.css">
 </head><body class="trio-body trio-blueprint-bg">
 <div class="grain" aria-hidden="true"></div>
-<header class="qor-nav" data-qor-nav data-active="receipts"
-  data-receipts-href="./"
-  data-capture-href="cap/"
-  data-watch-href="watch/">
-  <nav class="qor-nav__inner" aria-label="Qor Trio">
-    <a class="qor-nav__brand" href="./">
+<header class="qor-nav" data-qor-nav>
+  <nav class="qor-nav__inner" aria-label="Main">
+    <a class="qor-nav__brand" href="./" aria-current="page">
       <span class="qor-nav__mark">
         <img src="qor-ui/brand/logo-icon.svg" alt="" width="30" height="30">
         <span class="qor-shimmer" aria-hidden="true"></span>
       </span>
-      <span class="qor-nav__wordmark">QorTime<span class="qor-nav__wordmark-sub">Receipts</span></span>
+      <span class="qor-nav__wordmark">QorTime</span>
     </a>
     <div class="qor-nav__track">
-      <a class="qor-nav__link" data-qor-link="receipts" href="./" aria-current="page">Receipts</a>
-      <a class="qor-nav__link" data-qor-link="capture" href="cap/">Capture</a>
-      <a class="qor-nav__link" data-qor-link="watch" href="watch/">Watch</a>
+      <a class="qor-nav__link" href="matches/">Matches</a>
+      <a class="qor-nav__link" href="cap/">Record a match</a>
+      <a class="qor-nav__link" href="how-it-works/">How it works</a>
       <span class="qor-nav__weave" aria-hidden="true">
         <span class="qor-nav__strand qor-nav__strand--blue"></span>
         <span class="qor-nav__strand qor-nav__strand--cyan"></span>
@@ -47,18 +44,18 @@
       </span>
     </div>
     <div class="qor-nav__actions">
-      <a class="qor-nav__cta" href="verify/">Verifier</a>
-      <button class="qor-nav__toggle" type="button" aria-expanded="false" aria-controls="qor-mobile-sheet" aria-label="Toggle family menu">
+      <a class="qor-nav__cta" href="verify/">Check a receipt</a>
+      <button class="qor-nav__toggle" type="button" aria-expanded="false" aria-controls="qor-mobile-sheet" aria-label="Toggle navigation">
         <span class="qor-nav__toggle-lanes" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
   </nav>
   <div class="qor-nav__sheet" id="qor-mobile-sheet" hidden>
-    <div class="qor-nav__sheet-panel" role="dialog" aria-label="Qor Trio navigation">
-      <a class="qor-nav__sheet-link" data-qor-link="receipts" href="./" aria-current="page"><span>Receipts</span></a>
-      <a class="qor-nav__sheet-link" data-qor-link="capture" href="cap/"><span>Capture</span></a>
-      <a class="qor-nav__sheet-link" data-qor-link="watch" href="watch/"><span>Watch</span></a>
-      <a class="qor-nav__cta qor-nav__sheet-cta" href="verify/">Verifier</a>
+    <div class="qor-nav__sheet-panel" role="dialog" aria-label="Main navigation">
+      <a class="qor-nav__sheet-link" href="matches/"><span>Matches</span></a>
+      <a class="qor-nav__sheet-link" href="cap/"><span>Record a match</span></a>
+      <a class="qor-nav__sheet-link" href="how-it-works/"><span>How it works</span></a>
+      <a class="qor-nav__cta qor-nav__sheet-cta" href="verify/">Check a receipt</a>
     </div>
   </div>
 </header>
@@ -70,19 +67,23 @@
     <img class="gl-fallback" src="assets/a-sealclock.svg" alt="">
   </div>
   <div class="hero-copy">
-    <div class="trio-telemetry-bar">
-      <span class="trio-telemetry-dot" aria-hidden="true"></span>
-      <span>trio · game-agnostic</span>
-      <span class="trio-sep">|</span>
-      <span>QPC <span class="trio-clock-val" id="qpc-clock">4,819,204,000 us</span></span>
-    </div>
-    <h1 class="kinetic"><span class="line">Capture the clock.</span><span class="line">Stamp the hash.</span><span class="line accent">Verify in 60s.</span></h1>
-    <p class="lede">An open <b>fair-proof</b> &amp; <b>skill-proof</b> record system across three tools: <b>QorCap</b> records HDMI video + listen-only 1 kHz controller telemetry on one monotonic clock, <b>QorTime</b> issues Ed25519 hash-only timestamps without seeing your video, and <b>QorStream</b> exports scrubbed <code>.qormoment.tar</code> clips anyone can re-hash in a browser.</p>
+    <h1 class="kinetic"><span class="line">Show the plays</span> <span class="line accent">behind the score.</span></h1>
+    <p class="lede">A QorTime match record shows the final score, the clips a player shared and how the result was checked.</p>
     <div class="ctas">
-      <a class="btn mag" href="verify/"><span>Open Verifier</span></a>
-      <a class="btn ghost mag" href="watch/#quickstart"><span>60s Trio Quickstart</span></a>
-      <a class="btn ghost mag" href="cap/"><span>Explore QorCap</span></a>
+      <a class="btn mag" href="matches/170123/"><span>See a real match</span></a>
+      <a class="btn ghost mag" href="cap/"><span>Set up recording</span></a>
     </div>
+    <p class="receipt-link">Already have a receipt? <a href="verify/">Check it in your browser</a>.</p>
+
+    <article class="beam-card match-preview">
+      <h2>Madden NFL 27 · Final</h2>
+      <p class="match-score">Away 10 – Home 0</p>
+      <p>3 clips from the Away player’s recording</p>
+      <p>QorTime’s automated referee found the same 10–0 score on the game’s final menu and in the match record.</p>
+      <p><strong>Review coverage.</strong> The referee sampled 166 of 525 video segments.</p>
+      <p><strong>Timing limits.</strong> Controller timing lined up with screen activity more often than chance across the match. The check couldn’t link any clip to individual inputs.</p>
+      <a href="matches/170123/#event=e05_score_change">Watch the fourth-quarter touchdown that made it 9–0</a>
+    </article>
 
     <div class="trio-switchboard" aria-label="Qor Trio switchboard">
       <h2 class="qor-sr-only">Three pillars of the Qor Trio</h2>
@@ -108,11 +109,11 @@
   </div>
 </section>
 
-<section class="hero-subgrid" id="tamper-lab">
-  <div class="beam-card tamper-lab">
+<section class="hero-subgrid" id="simulation-lab">
+  <div class="beam-card simulation-lab">
     <div class="lab-top">
       <div>
-        <div class="act-tag">Interactive Cryptography Lab · Live Simulation</div>
+        <div class="act-tag">Example simulation</div>
         <h2 style="margin:0;font-size:26px">Click any segment, frame link, or controller chunk to flip 1 byte</h2>
       </div>
       <div class="lab-controls">
@@ -228,7 +229,7 @@
   <div class="act-grid" data-stagger-group>
     <div data-stagger-item>
       <div class="act-tag">Act 03 · QorStream</div>
-      <h2 style="font-size:clamp(26px,3.2vw,38px);margin:0 0 12px">One <code>.qormoment.tar</code> bundle. Scrubbed, offline, verifiable in 60s.</h2>
+      <h2 style="font-size:clamp(26px,3.2vw,38px);margin:0 0 12px">Check a <code>.qormoment.tar</code> clip bundle offline.</h2>
       <p style="color:var(--trio-muted)">Pick any highlight or disputed moment (<code>±6 s</code>), export a self-contained uncompressed tar archive, and hand it to a speedrun moderator, league admin, or viewer. They drop it into <b>/check</b> in any browser — WebCrypto re-hashes every file with zero server calls.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px">
         <span class="verdict-chip verdict-chip--pass">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED</span>
@@ -280,9 +281,9 @@
     </div>
     <div class="beam-card">
       <div class="act-tag">Path B · Try the Trio Flow</div>
-      <h3>Follow the 60-Second Quickstart</h3>
+      <h3>From recording to a clip bundle</h3>
       <p style="color:var(--trio-muted)">Walk through <code>qorcap preflight</code> → capture → <code>qorcap hash-stamp</code> → export <code>.qormoment.tar</code> → offline browser <code>/check</code> with trusted key pinning (<code>?k=</code>).</p>
-      <div class="ctas"><a class="btn ghost mag" href="watch/#quickstart"><span>Open 60s Quickstart</span></a></div>
+      <div class="ctas"><a class="btn ghost mag" href="watch/#quickstart"><span>Open the quickstart</span></a></div>
     </div>
   </div>
   <div class="beam-card w4b-hub-bridge" aria-label="QorHub Differential Alignment Observatory">

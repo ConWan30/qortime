@@ -83,8 +83,8 @@
     });
   }
 
-  // 5. Interactive Tamper-Wave & Hash-Stamp Simulator
-  const lab = $('#tamper-lab');
+  // 5. Example simulation
+  const lab = $('#simulation-lab');
   if (lab) {
     const cells = $$('.lab-cell', lab);
     const lanesEl = $('.lab-lanes', lab);

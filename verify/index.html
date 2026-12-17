@@ -22,22 +22,19 @@
 <link rel="stylesheet" href="../trio-observatory.css">
 <link rel="stylesheet" href="viewer.css">
 </head><body class="trio-body trio-blueprint-bg">
-<header class="qor-nav" data-qor-nav data-active="receipts"
-  data-receipts-href="../"
-  data-capture-href="../cap/"
-  data-watch-href="../watch/">
-  <nav class="qor-nav__inner" aria-label="Qor Trio">
+<header class="qor-nav" data-qor-nav>
+  <nav class="qor-nav__inner" aria-label="Main">
     <a class="qor-nav__brand" href="../">
       <span class="qor-nav__mark">
         <img src="../qor-ui/brand/logo-icon.svg" alt="" width="30" height="30">
         <span class="qor-shimmer" aria-hidden="true"></span>
       </span>
-      <span class="qor-nav__wordmark">QorTime<span class="qor-nav__wordmark-sub">Receipts</span></span>
+      <span class="qor-nav__wordmark">QorTime</span>
     </a>
     <div class="qor-nav__track">
-      <a class="qor-nav__link" data-qor-link="receipts" href="../">Receipts</a>
-      <a class="qor-nav__link" data-qor-link="capture" href="../cap/">Capture</a>
-      <a class="qor-nav__link" data-qor-link="watch" href="../watch/">Watch</a>
+      <a class="qor-nav__link" href="../matches/">Matches</a>
+      <a class="qor-nav__link" href="../cap/">Record a match</a>
+      <a class="qor-nav__link" href="../how-it-works/">How it works</a>
       <span class="qor-nav__weave" aria-hidden="true">
         <span class="qor-nav__strand qor-nav__strand--blue"></span>
         <span class="qor-nav__strand qor-nav__strand--cyan"></span>
@@ -46,44 +43,45 @@
       </span>
     </div>
     <div class="qor-nav__actions">
-      <a class="qor-nav__cta" href="./" aria-current="page">Verifier</a>
-      <button class="qor-nav__toggle" type="button" aria-expanded="false" aria-controls="qor-mobile-sheet" aria-label="Toggle family menu">
+      <a class="qor-nav__cta" href="./" aria-current="page">Check a receipt</a>
+      <button class="qor-nav__toggle" type="button" aria-expanded="false" aria-controls="qor-mobile-sheet" aria-label="Toggle navigation">
         <span class="qor-nav__toggle-lanes" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
     </div>
   </nav>
   <div class="qor-nav__sheet" id="qor-mobile-sheet" hidden>
-    <div class="qor-nav__sheet-panel" role="dialog" aria-label="Qor Trio navigation">
-      <a class="qor-nav__sheet-link" data-qor-link="receipts" href="../"><span>Receipts</span></a>
-      <a class="qor-nav__sheet-link" data-qor-link="capture" href="../cap/"><span>Capture</span></a>
-      <a class="qor-nav__sheet-link" data-qor-link="watch" href="../watch/"><span>Watch</span></a>
-      <a class="qor-nav__cta qor-nav__sheet-cta" href="./" aria-current="page">Verifier</a>
+    <div class="qor-nav__sheet-panel" role="dialog" aria-label="Main navigation">
+      <a class="qor-nav__sheet-link" href="../matches/"><span>Matches</span></a>
+      <a class="qor-nav__sheet-link" href="../cap/"><span>Record a match</span></a>
+      <a class="qor-nav__sheet-link" href="../how-it-works/"><span>How it works</span></a>
+      <a class="qor-nav__cta qor-nav__sheet-cta" href="./" aria-current="page">Check a receipt</a>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 <section class="v-hero">
-  <div class="trio-telemetry-bar">
-    <span class="trio-telemetry-dot" aria-hidden="true"></span>
-    <span>verifier · ed25519 + rfc 8785 jcs · zero uploads</span>
-    <span class="trio-sep">|</span>
-    <span>QPC <span class="trio-clock-val" id="qpc-clock">4,819,204,000 us</span></span>
-  </div>
-  <h1 class="v-title"><span class="line">Check a match receipt.</span> <span class="line v-accent">Verify in your browser.</span></h1>
-  <p class="v-lede">All cryptographic checks execute locally inside this browser with zero uploads. Self-verify is free. Verified Match, a hosted referee countersign, is planned.</p>
+  <h1 class="v-title">Which file do you have?</h1>
+  <p class="v-lede">You can check a match receipt in this browser. Your files stay on your device.</p>
   <div class="v-bridge-row">
-    <a class="v-bridge-pill" href="../watch/#bundle">Checking a QorStream <code>.qormoment.tar</code> clip bundle instead? Open QorStream Watch <code>/check</code> guide →</a>
+    <a class="v-bridge-pill" href="#input">
+      <strong>Check a match receipt</strong>
+      <span>Choose <code>receipt.json</code> or load the sample.</span>
+    </a>
+    <a class="v-bridge-pill" href="../watch/#quickstart">
+      <strong>Check a clip bundle</strong>
+      <span>Have a <code>.qormoment.tar</code> file? See the QorStream instructions.</span>
+    </a>
   </div>
 </section>
 
 <section class="card beam-card" id="input" aria-label="Receipt input">
   <div class="v-drop-banner">
-    <div class="act-tag" style="margin:0">01 · Receipt &amp; Evidence Workbench</div>
-    <span class="v-drop-hint">Drag &amp; drop <code>receipt.json</code> + sidecars anywhere in this card</span>
+    <div class="act-tag" style="margin:0">01 · Match receipt</div>
+    <span class="v-drop-hint">Drop <code>receipt.json</code> and any supporting files here.</span>
   </div>
   <div class="row">
-    <button type="button" class="btn ghost" id="sample">Load the demo receipt</button>
+    <button type="button" class="btn ghost" id="sample">Load the sample</button>
     <span class="btn ghost file">Choose files<input type="file" id="file" multiple accept=".json,.jsonl,.pub,application/json" aria-label="Choose a receipt and any evidence files"></span>
     <button type="button" class="btn ghost" id="clearBtn">Clear</button>
     <a class="v-sample-link" href="sample-receipt.json">sample-receipt.json</a>
@@ -105,8 +103,9 @@
     <div>
       <p class="kicker">02 · Cryptographic Verdict</p>
       <h2 id="word">NO RECEIPT YET</h2>
-      <p id="line">Paste a receipt, load the demo, or open one from a match page.</p>
+      <p id="line">No file selected. Choose a receipt or try the sample.</p>
       <div class="tags" id="tags"></div>
+      <a class="v-sample-link" href="#results-guide">What does this result mean?</a>
     </div>
   </div>
 </section>
@@ -140,18 +139,22 @@
 
 <details class="raw-out"><summary>Raw verifier output (JSON)</summary><pre id="out">Nothing checked yet.</pre></details>
 
-<h2 class="sec">What the results mean</h2>
+<h2 class="sec" id="results-guide">What the results mean</h2>
 <div class="legend">
   <div class="beam-card legend-card">
+    <p><strong>Referee checks passed.</strong> This receipt passed the required checks with a trusted QorTime referee key. See what the review covered.</p>
     <p><span class="legend-status is-verified">VERIFIED</span> Every signature, checkpoint, and challenge holds against a trusted QorTime referee key. The only result shown in gold.</p>
   </div>
   <div class="beam-card legend-card">
+    <p><strong>Incomplete review.</strong> The referee signature checks out. Some evidence is missing or incomplete. See which check needs attention.</p>
     <p><span class="legend-status is-partial">PARTIAL</span> Signatures check out against a trusted QorTime referee, but an evidence check is partial or missing (challenge, motion, …). Not a verified result.</p>
   </div>
   <div class="beam-card legend-card">
+    <p><strong>Self-signed.</strong> The signature checks out. This browser could not link it to a trusted QorTime referee key.</p>
     <p><span class="legend-status is-self">SELF-SIGNED</span> Cryptography holds, but the referee key is <strong>not</strong> on QorTime's built-in trusted list (local Start Match key, self-hosted key, or revoked). Never shown as VERIFIED. Raw output calls this status <code>SELF_ATTESTED</code>.</p>
   </div>
   <div class="beam-card legend-card">
+    <p><strong>Check failed.</strong> We couldn’t confirm this receipt. See which check failed.</p>
     <p><span class="legend-status is-fail">FAIL</span> A signature, checkpoint chain, canonical JSON rule, or challenge check failed.</p>
   </div>
 </div>
