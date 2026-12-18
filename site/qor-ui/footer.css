@@ -117,3 +117,49 @@ qor-footer {
 .qor-footer__legal {
   color: var(--qor-text-3);
 }
+
+/* ===== QorTime v2 footer on the homepage (T-0217) ===== */
+body.qt-v2 .qor-footer {
+  padding: 40px 0 48px;
+  background: var(--qt-ground);
+  border-top: 1px solid var(--qt-line);
+  color: var(--qt-ink-subtle);
+  font: 400 13px/1.5 var(--qt-sans);
+}
+body.qt-v2 .qor-footer::before,
+body.qt-v2 .qor-footer::after { display: none; }
+body.qt-v2 .qor-footer__inner { max-width: var(--qt-max-w); margin: 0 auto; padding: 0 24px; }
+body.qt-v2 .qor-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--qt-line);
+  margin-bottom: 20px;
+}
+body.qt-v2 .qor-footer__brand { display: inline-flex; align-items: center; gap: 10px; color: var(--qt-ink-primary); font: 500 15px/1 var(--qt-sans); text-decoration: none; }
+body.qt-v2 .qor-footer__mark img { width: 18px; height: 18px; }
+body.qt-v2 .qor-footer__tagline { margin: 8px 0 0; color: var(--qt-ink-subtle); font-size: 12.5px; }
+body.qt-v2 .qor-footer__nav,
+body.qt-v2 .qor-footer__site { display: flex; flex-wrap: wrap; gap: 8px 16px; background: none; border: 0; }
+body.qt-v2 .qor-footer__site { margin-bottom: 20px; }
+body.qt-v2 .qor-footer a { color: var(--qt-ink-subtle); text-decoration: none; transition: color var(--qt-dur) var(--qt-ease); }
+body.qt-v2 .qor-footer a:hover { color: var(--qt-ink-primary); }
+body.qt-v2 .qor-footer__brand { color: var(--qt-ink-primary); }
+body.qt-v2 .qor-footer__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--qt-ink-subtle);
+  border-top: 0;
+}
+body.qt-v2 .qor-footer__record-line { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+body.qt-v2 .qor-footer__record-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--qt-accent); box-shadow: none; }
+@media (max-width: 640px) {
+  body.qt-v2 .qor-footer__inner { padding: 0 16px; }
+}

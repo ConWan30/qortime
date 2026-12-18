@@ -1,27 +1,27 @@
 <!doctype html>
 <html lang="en" data-qor-site="receipts"><head>
 <meta charset="utf-8"><script>document.documentElement.classList.add("js");setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("qor-motion"))h.classList.remove("js")},3000)</script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QorTime — Game-Agnostic Fair-Proof Records, Capture & Browser Verification</title>
-<meta name="description" content="QorTime, QorCap, and QorStream form an open, game-agnostic fair-proof capture and verification trio: HDMI + 1 kHz controller telemetry, Ed25519 hash-only timestamps, and zero-upload .qormoment.tar verification in your browser.">
-<meta name="theme-color" content="#040712"><meta name="color-scheme" content="dark">
+<title>QorTime — Match Records, Capture &amp; Browser Receipt Checks</title>
+<meta name="description" content="A QorTime match record shows the final score, the clips a player shared, and how the result was checked. QorCap records HDMI video and 1 kHz DualSense Edge input, QorTime signs SHA-256 hash stamps, and .qormoment.tar clips can be checked offline in your browser.">
+<meta name="theme-color" content="#08090a"><meta name="color-scheme" content="dark">
 <link rel="icon" type="image/svg+xml" href="qor-ui/brand/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="qor-ui/brand/favicon-32.png"><link rel="apple-touch-icon" href="qor-ui/brand/apple-touch-icon.png">
 <link rel="canonical" href="https://qortime.com/">
-<meta property="og:type" content="website"><meta property="og:title" content="QorTime — Fair-Proof Capture, Time Anchors & Browser Verification">
-<meta property="og:description" content="QorCap captures HDMI video and 1 kHz listen-only controller telemetry. QorTime signs SHA-256 hash stamps. QorStream exports scrubbed .qormoment.tar clips anyone can verify offline in a browser.">
+<meta property="og:type" content="website"><meta property="og:title" content="QorTime — Match Records, Time Anchors &amp; Browser Receipt Checks">
+<meta property="og:description" content="QorCap records HDMI video and 1 kHz listen-only DualSense Edge input. QorTime signs SHA-256 hash stamps. QorStream exports scrubbed .qormoment.tar clips anyone can check offline in a browser.">
 <meta property="og:url" content="https://qortime.com/"><meta property="og:image" content="https://qortime.com/assets/og.png">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://qortime.com/assets/og.png">
-<meta name="twitter:title" content="QorTime — Fair-Proof Capture, Time Anchors & Browser Verification">
-<meta name="twitter:description" content="Game-agnostic capture receipts, external Ed25519 hash stamps, and zero-upload .qormoment.tar verification.">
+<meta name="twitter:title" content="QorTime — Match Records, Time Anchors &amp; Browser Receipt Checks">
+<meta name="twitter:description" content="Game-agnostic capture receipts, external Ed25519 hash stamps, and zero-upload .qormoment.tar browser checks.">
 <meta name="twitter:site" content="@QorTimeHQ">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"QorTime","url":"https://qortime.com/","description":"Open, game-agnostic fair-proof capture receipts, Ed25519 hash-only time anchors, and zero-upload .qormoment.tar browser verification."}
+{"@context":"https://schema.org","@type":"WebSite","name":"QorTime","url":"https://qortime.com/","description":"Open, game-agnostic match records, Ed25519 hash-only time anchors, and zero-upload .qormoment.tar browser checks."}
 </script>
 <link rel="stylesheet" href="qor-ui/tokens.css"><link rel="stylesheet" href="qor-ui/motion.css"><link rel="stylesheet" href="qor-ui/nav.css"><link rel="stylesheet" href="qor-ui/footer.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="qor-site.css">
 <link rel="stylesheet" href="trio-observatory.css">
 <link rel="stylesheet" href="wave4b-observatory.css">
-</head><body class="trio-body trio-blueprint-bg">
+</head><body class="trio-body trio-blueprint-bg qt-v2">
 <div class="grain" aria-hidden="true"></div>
 <header class="qor-nav" data-qor-nav>
   <nav class="qor-nav__inner" aria-label="Main">
@@ -62,34 +62,64 @@
 
 <main>
 <section class="hero" id="top">
-  <div class="hero-gl" aria-hidden="true">
-    <canvas id="gl"></canvas>
-    <img class="gl-fallback" src="assets/a-sealclock.svg" alt="">
-  </div>
   <div class="hero-copy">
+    <div class="hero__intro">
     <h1 class="kinetic"><span class="line">Show the plays</span> <span class="line accent">behind the score.</span></h1>
-    <p class="lede">A QorTime match record shows the final score, the clips a player shared and how the result was checked.</p>
+    <p class="lede">A QorTime match record shows the final score, the clips a player shared, and how the result was checked.</p>
     <div class="ctas">
       <a class="btn mag" href="matches/170123/"><span>See a real match</span></a>
       <a class="btn ghost mag" href="cap/"><span>Set up recording</span></a>
     </div>
     <p class="receipt-link">Already have a receipt? <a href="verify/">Check it in your browser</a>.</p>
+    <div class="hero__facts">
+      <div><div class="fact__val">0 B</div><div class="fact__lbl">Video uploaded</div></div>
+      <div><div class="fact__val">1 kHz</div><div class="fact__lbl">DualSense Edge log</div></div>
+      <div><div class="fact__val">Ed25519</div><div class="fact__lbl">Local browser check</div></div>
+    </div>
+    </div>
 
-    <article class="beam-card match-preview">
-      <h2>Madden NFL 27 · Final</h2>
-      <p class="match-score">Away 10 – Home 0</p>
-      <p>3 clips from the Away player’s recording</p>
-      <p>QorTime’s automated referee found the same 10–0 score on the game’s final menu and in the match record.</p>
-      <p><strong>Review coverage.</strong> The referee sampled 166 of 525 video segments.</p>
-      <p><strong>Timing limits.</strong> Controller timing lined up with screen activity more often than chance across the match. The check couldn’t link any clip to individual inputs.</p>
-      <a href="matches/170123/#event=e05_score_change">Watch the fourth-quarter touchdown that made it 9–0</a>
+    <article class="beam-card match-preview" aria-label="Featured real match 170123">
+      <div class="match-card__head">
+        <div class="match-card__meta">
+          <h2 class="match-card__game">Madden NFL 27 · Final</h2>
+          <span class="match-card__id">local-20261023-170123 · end_menu_read</span>
+        </div>
+        <span class="chip chip--pass"><span class="chip__dot" aria-hidden="true"></span>PASS · SCORE MATCH</span>
+      </div>
+      <div class="match-card__body">
+        <div class="score-row">
+          <p class="match-score">Away 10 – Home 0</p>
+          <span class="score-row__note">3 clips · 8 events · 1 TD</span>
+        </div>
+        <div class="clip-strip">
+          <a class="clip-thumb" href="matches/170123/"><img src="matches/170123/clips/hl00-q3-a3-h0_poster.jpg" alt="Match 170123 clip: third-quarter field goal, 3–0" width="320" height="180" loading="lazy"><span class="clip-thumb__tag">Q3 · 3–0</span></a>
+          <a class="clip-thumb" href="matches/170123/#event=e05_score_change"><img src="matches/170123/clips/hl01-q4-a9-h0_poster.jpg" alt="Match 170123 clip: fourth-quarter touchdown, 9–0" width="320" height="180" loading="lazy"><span class="clip-thumb__tag">Q4 · 9–0 TD</span></a>
+          <a class="clip-thumb" href="matches/170123/"><img src="matches/170123/clips/hl02-q4-a10-h0_poster.jpg" alt="Match 170123 clip: fourth-quarter extra point, 10–0" width="320" height="180" loading="lazy"><span class="clip-thumb__tag">Q4 · 10–0</span></a>
+        </div>
+        <p class="match-card__summary">3 clips from the Away player’s recording. QorTime’s automated referee found the same 10–0 score on the game’s final menu and in the match record.</p>
+        <div class="audit-rows">
+          <div class="audit-row"><span class="audit-row__k">Review coverage</span><span class="audit-row__v">The referee sampled <strong>166 of 525</strong> video segments.</span></div>
+          <div class="audit-row"><span class="audit-row__k">Timing limits</span><span class="audit-row__v">Controller timing lined up with screen activity more often than chance across the match. The check couldn’t link any clip to individual inputs.</span></div>
+        </div>
+      </div>
+      <div class="match-card__foot">
+        <a href="matches/170123/#event=e05_score_change">Watch the fourth-quarter touchdown that made it 9–0 →</a>
+        <span class="chip chip--limit">SCOPE SHOWN</span>
+      </div>
     </article>
 
+  </div>
+</section>
+
+<section class="qt-trio" id="trio">
+  <div class="section__kicker">The Qor Trio</div>
+  <h2 class="section__title" style="margin:0 0 12px;font-size:clamp(24px,2.8vw,32px)">Capture locally, anchor digests, check in any browser.</h2>
+  <p style="margin:0;max-width:58ch;font-size:15px;line-height:1.6">Three small tools share one open record format. Video stays on the player’s PC; only SHA-256 digests cross the wire when you opt in to an external timestamp.</p>
     <div class="trio-switchboard" aria-label="Qor Trio switchboard">
       <h2 class="qor-sr-only">Three pillars of the Qor Trio</h2>
       <button type="button" class="beam-card sw-pill is-active" data-trio-mode="capture">
         <div class="sw-head"><span class="sw-kicker">01 · QorCap</span><span class="sw-badge">Capture</span></div>
-        <h3>HDMI + 1 kHz USB Pad</h3>
+        <h3>HDMI + 1 kHz DualSense Edge</h3>
         <p>Listen-only Windows capture, <code>qorcap preflight</code> hardware gate, SHA-256 chunk chains.</p>
         <div class="sw-artifact">hand_timeline.v0.jsonl · frame-chain.jsonl</div>
       </button>
@@ -100,12 +130,11 @@
         <div class="sw-artifact">hash_stamp.v1.json · example key_id 10ba682c8ad13513</div>
       </button>
       <button type="button" class="beam-card sw-pill" data-trio-mode="watch">
-        <div class="sw-head"><span class="sw-kicker">03 · QorStream</span><span class="sw-badge">Watch &amp; Verify</span></div>
+        <div class="sw-head"><span class="sw-kicker">03 · QorStream</span><span class="sw-badge">Watch &amp; Check</span></div>
         <h3>Scrubbed Clips &amp; /check</h3>
-        <p>Loopback replay server &amp; offline <code>.qormoment.tar</code> bundles verified locally with WebCrypto.</p>
-        <div class="sw-artifact">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED</div>
+        <p>Loopback replay server &amp; offline <code>.qormoment.tar</code> bundles checked locally with WebCrypto.</p>
+        <div class="sw-artifact">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP MATCH</div>
       </button>
-    </div>
   </div>
 </section>
 
@@ -122,7 +151,7 @@
       </div>
     </div>
 
-    <div class="lab-verdict" id="lab-verdict" data-state="pass">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED</div>
+    <div class="lab-verdict" id="lab-verdict" data-state="pass">PASS · LOCAL CHAIN INTACT · EXTERNAL HASH STAMP MATCH</div>
 
     <div class="lab-lanes" style="margin-top:14px">
       <div class="lab-scan-beam" aria-hidden="true"></div>
@@ -169,10 +198,10 @@
     <div data-stagger-item>
       <div class="act-tag">Act 01 · QorCap</div>
       <h2 style="font-size:clamp(26px,3.2vw,38px);margin:0 0 12px">Capture every frame and USB pad report without touching the console.</h2>
-      <p style="color:var(--trio-muted)"><code>qorcap preflight</code> checks storage headroom, folder permissions, and wired DualSense / DualSense Edge visibility before play starts. During the run, QorCap stays lightweight — hashing video segments and chaining 1 kHz controller chunks on a single monotonic QPC clock.</p>
+      <p style="color:var(--trio-muted)"><code>qorcap preflight</code> checks storage headroom, folder permissions, and wired DualSense Edge visibility before play starts. During the run, QorCap stays lightweight — hashing video segments and chaining 1 kHz controller chunks on a single monotonic QPC clock.</p>
       <ul class="act-bullets">
         <li><b>Listen-only USB HID:</b> never sends rumble/output/feature overrides.</li>
-        <li><b>Streaming verification:</b> handles ~600 MB/h (ESTIMATED) sessions chunk-by-chunk with constant memory.</li>
+        <li><b>Streaming checks:</b> handles ~600 MB/h (ESTIMATED) sessions chunk-by-chunk with constant memory.</li>
         <li><b>Game-agnostic core:</b> works on speedruns, shooters, sims, and sports — optional game readers sit cleanly alongside.</li>
       </ul>
       <div class="ctas" style="margin-top:18px"><a class="btn ghost mag" href="cap/"><span>Open QorCap Capture</span></a></div>
@@ -208,7 +237,7 @@
           <code>hand_timeline_head</code>, <code>frame_chain_head</code>, <code>receipt_sha256</code>, nonce
         </div>
       </div>
-      <div class="funnel-box" style="border-color:rgba(46,242,255,0.4)">
+      <div class="funnel-box" >
         <strong>Returned Ed25519 Hash Stamp (<code>hash_stamp.v1.json</code>)</strong>
         Deterministic JCS canonical JSON signed with example QorTime key <code>10ba682c8ad13513</code> — commits when QorTime observed those exact digests.
       </div>
@@ -219,7 +248,7 @@
       <p style="color:var(--trio-muted)">A local hash chain stops third parties from altering a clip afterward, but needs an external clock to show when those digests existed. Run opt-in <code>qorcap hash-stamp</code> against <code>POST /aux/v1/hash-stamp</code> to bind an Ed25519 timestamp to your session heads.</p>
       <ul class="act-bullets">
         <li><b>Zero video egress:</b> less than 1 KB of canonical JSON crosses the wire.</li>
-        <li><b>Optional Referee Receipts:</b> when an event uses QorTime's full referee scoring, genuine referee-verified matches can carry a <span class="verdict-chip verdict-chip--verified ref-verified-gold">VERIFIED</span> seal — kept strictly separate from practice checks.</li>
+        <li><b>Optional Referee Receipts:</b> when an event uses QorTime's full referee scoring, a match can carry a separate referee receipt, <span class="verdict-chip verdict-chip--verified ref-verified-gold">REFEREE RECEIPT</span>, kept strictly separate from practice checks.</li>
       </ul>
     </div>
   </div>
@@ -232,16 +261,16 @@
       <h2 style="font-size:clamp(26px,3.2vw,38px);margin:0 0 12px">Check a <code>.qormoment.tar</code> clip bundle offline.</h2>
       <p style="color:var(--trio-muted)">Pick any highlight or disputed moment (<code>±6 s</code>), export a self-contained uncompressed tar archive, and hand it to a speedrun moderator, league admin, or viewer. They drop it into <b>/check</b> in any browser — WebCrypto re-hashes every file with zero server calls.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px">
-        <span class="verdict-chip verdict-chip--pass">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP VERIFIED</span>
+        <span class="verdict-chip verdict-chip--pass">LOCAL CHAIN INTACT · EXTERNAL HASH STAMP MATCH</span>
       </div>
-      <div class="ctas"><a class="btn mag" href="watch/"><span>Explore QorStream Watch</span></a><a class="btn ghost mag" href="verify/"><span>Open Receipt Verifier</span></a></div>
+      <div class="ctas"><a class="btn mag" href="watch/"><span>Explore QorStream Watch</span></a><a class="btn ghost mag" href="verify/"><span>Open Receipt Checker</span></a></div>
     </div>
     <div class="beam-card tar-capsule" data-stagger-item>
       <div style="font:700 11px var(--qor-font-mono);color:var(--trio-cyan);letter-spacing:0.1em;margin-bottom:4px">INSIDE &lt;MATCH&gt;-T12.QORMOMENT.TAR</div>
       <div class="tar-layer"><span>manifest.json</span><span>qorstream.moment_bundle.v0</span></div>
       <div class="tar-layer"><span>hls/seg_*.ts + frame-chain.jsonl</span><span>Unedited ±6 s bytes + SHA-256 chain</span></div>
       <div class="tar-layer"><span>hand_timeline.moment.jsonl</span><span>Checkpoint-bound + window 1 kHz records</span></div>
-      <div class="tar-layer"><span>hash_stamp.v1.json</span><span>Ed25519 stamp verified via WebCrypto</span></div>
+      <div class="tar-layer"><span>hash_stamp.v1.json</span><span>Ed25519 stamp checked via WebCrypto</span></div>
       <div class="tar-layer scrubbed"><span>Privacy Scrubber Active</span><span>pad_id, header &amp; local C:\ / D:\ paths STRIPPED</span></div>
     </div>
   </div>
@@ -274,9 +303,9 @@
 <section class="hero-subgrid" id="paths" style="padding-top:40px">
   <div class="cards dual-rail">
     <div class="beam-card">
-      <div class="act-tag">Path A · Self-Verify Free</div>
-      <h3>Verify a Receipt or Bundle Now</h3>
-      <p style="color:var(--trio-muted)">Run browser Ed25519 signature, checkpoint-chain, and challenge verification directly on your device — zero uploads. Also inspect <a href="record-pack/">Match Record Packs</a> for dispute/ticket bundles. Verified Match, a hosted referee countersign, is planned at $9.99. Self-verify is free today.</p>
+      <div class="act-tag">Path A · Free Self-Check</div>
+      <h3>Check a Receipt or Bundle Now</h3>
+      <p style="color:var(--trio-muted)">Run browser Ed25519 signature, checkpoint-chain, and challenge checks directly on your device — zero uploads. Also inspect <a href="record-pack/">Match Record Packs</a> for dispute/ticket bundles. A hosted referee countersign is planned at $9.99. Checking it yourself is free today.</p>
       <div class="ctas"><a class="btn mag" href="verify/"><span>Open Verifier</span></a></div>
     </div>
     <div class="beam-card">
@@ -288,7 +317,7 @@
   </div>
   <div class="beam-card w4b-hub-bridge" aria-label="QorHub Differential Alignment Observatory">
     <div>
-      <div class="act-tag">Path C · Coupled Proof Bundles (qor.bundle.v1)</div>
+      <div class="act-tag">Path C · Coupled Record Bundles (qor.bundle.v1)</div>
       <h3 style="margin:0 0 8px">Inspect Multi-Artifact Alignment in QorHub <span class="qor-mono">/check/</span></h3>
       <p style="margin:0;color:var(--trio-muted)">Load Track C match receipts alongside Track D QorTrio sidecars (<code>qortrio.sidecar.v1</code>), external Ed25519 timestamps, and <code>qorhub.keys.v1</code> key manifests offline in your browser, then export broadcast SVG scope cards.</p>
       <div class="ctas" style="margin-top:16px">
@@ -315,12 +344,12 @@
 
 <section class="hero-subgrid" id="limits" style="padding-bottom:64px">
   <div class="beam-card limits">
-    <h2 style="margin:0 0 10px">Honest Limits (Fair-Proof, Never Overclaimed)</h2>
+    <h2 style="margin:0 0 10px">Honest Limits</h2>
     <p style="color:var(--trio-muted)">A passing check confirms the bytes, chained SHA-256 commitments, and QorTime timestamp match their cryptographic commitments. It does <b>not</b> establish:</p>
     <ul>
       <li><b>Hardware operator identity:</b> logs come from an enumerated USB pad in that session, not biometrics of who held the controller.</li>
       <li><b>Pre-capture injection:</b> inline passthrough adapters before the capture card or console occur upstream of the observed USB/HDMI stream.</li>
-      <li><b>Practice vs. Verified:</b> Practice bundles stay labeled <code>PRACTICE</code> and use non-gold verification colors; gold is reserved strictly for referee-<code>VERIFIED</code> match records.</li>
+      <li><b>Practice vs. referee receipts:</b> Practice bundles stay labeled <code>PRACTICE</code>. A referee receipt is a separate, optional countersign and is shown apart from practice checks.</li>
     </ul>
     <div class="ctas" style="margin-top:16px">
       <a class="btn ghost mag" href="how-it-works/"><span>Architecture Details</span></a>
@@ -341,7 +370,7 @@
           <span class="qor-footer__mark"><img src="qor-ui/brand/logo-icon.svg" alt="" width="26" height="26"></span>
           <span>QorTime</span>
         </a>
-        <p class="qor-footer__tagline">Fair-proof capture receipts, hash-only time anchors, and zero-upload browser verification. MIT.</p>
+        <p class="qor-footer__tagline">Match records, hash-only time anchors, and zero-upload browser receipt checks. MIT.</p>
       </div>
       <nav class="qor-footer__nav" aria-label="Qor Trio footer">
         <a class="qor-footer__link" data-qor-link="receipts" href="./" aria-current="page">Receipts</a>
@@ -350,7 +379,7 @@
       </nav>
     </div>
     <nav class="qor-footer__site" aria-label="QorTime pages">
-      <a href="verify/">Verify</a>
+      <a href="verify/">Check a receipt</a>
       <a href="https://conwan30.github.io/qorhub/check/" rel="noopener noreferrer">QorHub /check/</a>
       <a href="cap/">Capture</a>
       <a href="watch/">Watch</a>
@@ -365,7 +394,7 @@
       <a href="https://x.com/QorTimeHQ">@QorTimeHQ</a>
     </nav>
     <div class="qor-footer__bottom">
-      <p class="qor-footer__record-line"><span class="qor-footer__record-dot" aria-hidden="true"></span><span>Fair-proof record format across Capture, Receipts, and Watch</span></p>
+      <p class="qor-footer__record-line"><span class="qor-footer__record-dot" aria-hidden="true"></span><span>Open match-record format across Capture, Receipts, and Watch</span></p>
       <div class="qor-footer__legal">Game-agnostic core · Optional game modules are not affiliated with EA, the NFL, Sony, or Activision.</div>
     </div>
   </div>
@@ -381,5 +410,19 @@
   initReveal();
   initSectionTransitions();
   document.documentElement.classList.add("qor-motion");
+</script>
+<script>
+(function () {
+  var v = document.getElementById("lab-verdict");
+  if (!v) return;
+  var LEGACY = "LOCAL CHAIN INTACT · EXTERNAL HASH STAMP " + "VERIFIED";
+  var fix = function () {
+    var t = v.textContent;
+    if (t === LEGACY) v.textContent = "PASS · LOCAL CHAIN INTACT · EXTERNAL HASH STAMP MATCH";
+    else if (t === "CHAIN BROKEN · FIRST BREAK DETECTED") v.textContent = "FAIL · CHAIN BROKEN · FIRST BREAK DETECTED";
+  };
+  new MutationObserver(fix).observe(v, { childList: true, characterData: true, subtree: true, attributes: true });
+  fix();
+})();
 </script>
 </body></html>
