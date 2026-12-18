@@ -325,3 +325,126 @@ qor-nav {
     padding: 0.7rem 1rem;
   }
 }
+
+/* ===== QorTime v2 nav on the homepage (T-0217) ===== */
+body.qt-v2 .qor-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 56px;
+  background: rgba(8, 9, 10, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--qt-line);
+  box-shadow: none;
+}
+body.qt-v2 .qor-nav::before,
+body.qt-v2 .qor-nav::after { display: none; }
+body.qt-v2 .qor-nav__inner {
+  height: 56px;
+  max-width: var(--qt-max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+body.qt-v2 .qor-nav__brand {
+  position: relative;
+  align-self: stretch;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 15px/1 var(--qt-sans);
+  letter-spacing: -0.01em;
+  color: var(--qt-ink-primary);
+  text-decoration: none;
+}
+body.qt-v2 .qor-nav__brand[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--qt-accent);
+}
+body.qt-v2 .qor-nav__mark { display: inline-flex; width: 22px; height: 22px; background: none; box-shadow: none; filter: none; }
+body.qt-v2 .qor-nav__mark img { width: 22px; height: 22px; }
+body.qt-v2 .qor-shimmer { display: none; }
+body.qt-v2 .qor-nav__wordmark {
+  font: 500 15px/1 var(--qt-sans);
+  letter-spacing: -0.01em;
+  color: var(--qt-ink-primary);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+body.qt-v2 .qor-nav__track { display: flex; align-items: center; gap: 4px; background: none; border: 0; box-shadow: none; }
+body.qt-v2 .qor-nav__weave { display: none; }
+body.qt-v2 .qor-nav__link {
+  padding: 6px 10px;
+  border-radius: var(--qt-radius-sm);
+  font: 500 13px/1.4 var(--qt-sans);
+  letter-spacing: -0.01em;
+  color: var(--qt-ink-muted);
+  background: none;
+  text-decoration: none;
+  transition: color var(--qt-dur) var(--qt-ease), background-color var(--qt-dur) var(--qt-ease);
+}
+body.qt-v2 .qor-nav__link::before,
+body.qt-v2 .qor-nav__link::after { display: none; }
+body.qt-v2 .qor-nav__link:hover { color: var(--qt-ink-primary); background: var(--qt-surface-hover); }
+body.qt-v2 .qor-nav__actions { display: flex; align-items: center; gap: 8px; }
+body.qt-v2 .qor-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--qt-radius-md);
+  border: 1px solid transparent;
+  background: var(--qt-accent);
+  color: var(--qt-accent-on);
+  font: 500 13px/1 var(--qt-sans);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: none;
+  white-space: nowrap;
+  transition: background-color var(--qt-dur) var(--qt-ease);
+}
+body.qt-v2 .qor-nav__cta::before,
+body.qt-v2 .qor-nav__cta::after { display: none; }
+body.qt-v2 .qor-nav__cta:hover { background: var(--qt-accent-hover); color: var(--qt-accent-on); }
+body.qt-v2 .qor-nav__toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--qt-radius-sm);
+  border: 1px solid var(--qt-line-strong);
+  background: var(--qt-surface);
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+}
+body.qt-v2 .qor-nav__toggle-lanes { display: flex; flex-direction: column; gap: 3px; }
+body.qt-v2 .qor-nav__toggle-lanes span { display: block; width: 15px; height: 1.5px; background: var(--qt-ink-secondary); box-shadow: none; }
+body.qt-v2 .qor-nav__sheet-panel {
+  background: var(--qt-surface);
+  border: 1px solid var(--qt-line-strong);
+  border-radius: var(--qt-radius-lg);
+  box-shadow: none;
+}
+body.qt-v2 .qor-nav__sheet-link { color: var(--qt-ink-secondary); font: 500 15px/1.4 var(--qt-sans); border-color: var(--qt-line); }
+body.qt-v2 a:focus-visible,
+body.qt-v2 button:focus-visible { outline: 2px solid var(--qt-accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  body.qt-v2 .qor-nav__track { display: none; }
+  body.qt-v2 .qor-nav__toggle { display: inline-flex; }
+  body.qt-v2 .qor-nav__inner { padding: 0 16px; }
+}

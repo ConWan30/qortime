@@ -194,3 +194,59 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== QorTime v2 Design System tokens (T-0217) ===== */
+:root {
+  /* Ground & surfaces */
+  --qt-ground: #08090a;
+  --qt-surface: #0f1011;
+  --qt-surface-raised: #141516;
+  --qt-surface-hover: rgba(255, 255, 255, 0.05);
+
+  /* Ink hierarchy */
+  --qt-ink-primary: #f7f8f8;
+  --qt-ink-secondary: #d0d6e0;
+  --qt-ink-muted: #8a8f98;
+  --qt-ink-subtle: #62666d;
+
+  /* 1px hairlines */
+  --qt-line: rgba(255, 255, 255, 0.08);
+  --qt-line-strong: rgba(255, 255, 255, 0.14);
+  --qt-line-inset: rgba(255, 255, 255, 0.05);
+
+  /* QorTime Blue: single brand accent (from brand/logo-icon.svg and --qor-blue) */
+  --qt-accent: #4f7cff;
+  --qt-accent-hover: #668dff;
+  --qt-accent-ink: #8aa8ff;
+  --qt-accent-on: #08090a;
+  --qt-accent-bg: rgba(79, 124, 255, 0.12);
+  --qt-accent-line: rgba(79, 124, 255, 0.30);
+
+  /* Verdict colors: PASS green, FAIL red */
+  --qt-pass-ink: #34d399;
+  --qt-pass-bg: rgba(16, 185, 129, 0.12);
+  --qt-pass-line: rgba(52, 211, 153, 0.28);
+  --qt-fail-ink: #f87171;
+  --qt-fail-bg: rgba(239, 68, 68, 0.12);
+  --qt-fail-line: rgba(248, 113, 113, 0.28);
+
+  /* Declared scope limits: neutral slate */
+  --qt-limit-ink: #d0d6e0;
+  --qt-limit-bg: rgba(255, 255, 255, 0.04);
+  --qt-limit-line: rgba(255, 255, 255, 0.12);
+
+  /* Type: system stacks with Inter / JetBrains Mono when installed (no third-party font request) */
+  --qt-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --qt-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Radii */
+  --qt-radius-sm: 6px;
+  --qt-radius-md: 8px;
+  --qt-radius-lg: 12px;
+  --qt-radius-pill: 999px;
+
+  /* Motion */
+  --qt-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --qt-dur: 140ms;
+  --qt-max-w: 1120px;
+}
