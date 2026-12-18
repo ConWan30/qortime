@@ -421,6 +421,11 @@ body.qt-v2 .qor-nav__cta {
 body.qt-v2 .qor-nav__cta::before,
 body.qt-v2 .qor-nav__cta::after { display: none; }
 body.qt-v2 .qor-nav__cta:hover { background: var(--qt-accent-hover); color: var(--qt-accent-on); }
+/* qor-site.css [data-qor-site] .qor-nav a { color: inherit } tied the V2 rule and won on order.
+   Higher specificity keeps the dark ink label on the blue nav CTA. */
+body.qt-v2 .qor-nav a.qor-nav__cta,
+body.qt-v2 .qor-nav a.qor-nav__cta:hover,
+body.qt-v2 .qor-nav a.qor-nav__cta:focus-visible { color: var(--qt-accent-on); }
 body.qt-v2 .qor-nav__toggle {
   display: none;
   width: 34px;
